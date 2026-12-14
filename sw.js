@@ -5,7 +5,7 @@
    descarga en segundo plano la versión nueva para la próxima visita.
    No hay que instalar nada: lo hace el navegador solo.
    Si cambias el juego, sube también este archivo cambiando VERSION. */
-const VERSION = "floriana-juegos-v1";
+const VERSION = "floriana-juegos-v2";
 const PRECARGA = ["./", "./index.html"];
 /* Fuentes: valen las dos ubicaciones (juego dentro de la web: ../fonts;
    juego suelto en su propio repositorio: fonts). La que no exista se ignora. */

@@ -7,7 +7,7 @@
 <meta name="description" content="Minijuegos tranquilos para niños en De Floriana. Sin sonido, sin anuncios.">
 <link rel="icon" href="data:,">
 <title>De Floriana · Juego infantil</title>
-<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, tipografía serif y portada oscura con siluetas.">
+<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, cartas que se dan la vuelta y chispas doradas al acertar.">
 <style>
   /* Tipografía del logotipo de De Floriana (la misma que la web, en ../fonts) */
   @font-face{font-family:'DejaVu Serif';src:url(fonts/DejaVuSerif.woff2) format('woff2'),url(fonts/DejaVuSerif.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
@@ -397,6 +397,89 @@
   .tarjeta-fin .pie-casa{margin:16px 0 0;font-family:var(--serif);font-size:.74rem;letter-spacing:.3em;
     color:var(--hoja);text-transform:uppercase}
 
+  /* ===== Animaciones y efectos (solo colores de la casa) ===== */
+  /* Chispas al acertar */
+  .chispa{position:fixed;z-index:30;pointer-events:none;width:9px;height:9px;border-radius:50%;
+    margin:-4.5px 0 0 -4.5px;background:var(--miel);box-shadow:0 0 6px rgba(227,192,124,.9);
+    animation:chispa .7s cubic-bezier(.15,.7,.3,1) forwards}
+  .chispa.oro{background:var(--erizo)}
+  .chispa.crema{background:var(--crema)}
+  .chispa.estrella{width:auto;height:auto;margin:-.6em 0 0 -.5em;background:none;box-shadow:none;
+    color:var(--erizo);font-size:15px;line-height:1;text-shadow:0 0 6px rgba(227,192,124,.9)}
+  @keyframes chispa{0%{transform:translate(0,0) scale(.4);opacity:1}
+    70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+
+  /* Menú: iconos que respiran, tarjetas que se elevan y brillo en la de Navidad */
+  .juego .icono{animation:respirar 3.2s ease-in-out infinite}
+  .juego:nth-child(2) .icono{animation-delay:-.8s}
+  .juego:nth-child(3) .icono{animation-delay:-1.6s}
+  .juego:nth-child(4) .icono{animation-delay:-2.4s}
+  @keyframes respirar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(-3deg)}}
+  .menu .juego{animation:subir .45s cubic-bezier(.2,.8,.3,1.2) backwards}
+  .menu .juego:nth-child(2){animation-delay:.07s}
+  .menu .juego:nth-child(3){animation-delay:.14s}
+  .menu .juego:nth-child(4){animation-delay:.21s}
+  @keyframes subir{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .juego{transition:transform .18s ease,box-shadow .18s ease}
+  @media (hover:hover){
+    .juego:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(43,29,18,.16),var(--sombra)}
+    .juego:hover .flecha{transform:translateX(4px)}
+    .btn:hover,.volver:hover{transform:translateY(-1px);filter:brightness(1.03)}
+    .opcion:hover,.herramienta:hover{transform:translateY(-2px)}
+  }
+  .juego .flecha{transition:transform .18s ease}
+  .juego.especial{overflow:hidden}
+  .juego.especial::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
+    background:linear-gradient(105deg,transparent,rgba(227,192,124,.22),transparent);
+    animation:barrido 4.5s ease-in-out infinite}
+  @keyframes barrido{0%,55%{left:-60%}100%{left:130%}}
+
+  /* Parejas: las cartas se reparten y se dan la vuelta de verdad */
+  .tablero{perspective:900px}
+  .carta{animation:voltear .32s ease backwards;animation-delay:var(--d,0s);
+    background-image:linear-gradient(115deg,transparent 42%,rgba(227,192,124,.16) 50%,transparent 58%),
+      linear-gradient(160deg,var(--bosque-2),var(--bosque));
+    background-size:260% 100%,100% 100%;background-position:120% 0,0 0}
+  .carta:not(.volteada):not(.pareja){animation:voltear .32s ease backwards,reflejo 5s ease-in-out 1s infinite;
+    animation-delay:var(--d,0s),calc(var(--d,0s) + 1s)}
+  .carta.volteada{animation:voltear .3s ease;background-image:none;background-color:var(--tarjeta)}
+  .carta.pareja{animation:pop .35s ease,latido-oro 1.2s ease .35s;background-image:none;
+    background-color:rgba(227,192,124,.45)}
+  @keyframes voltear{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+  @keyframes reflejo{0%,70%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}
+  @keyframes latido-oro{0%,100%{box-shadow:var(--sombra)}40%{box-shadow:0 0 0 6px rgba(227,192,124,.55),var(--sombra)}}
+
+  /* Encuentra: las opciones entran de una en una */
+  .opcion{animation:aparecer .34s cubic-bezier(.2,.8,.3,1.3) backwards;animation-delay:var(--d,0s)}
+  .opcion.bien{animation:pop .4s ease,latido-oro 1s ease .3s}
+  .opcion.mal{animation:balanceo .4s ease}
+  @keyframes aparecer{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+  .consigna .grande{display:inline-block;animation:respirar 2.4s ease-in-out infinite}
+
+  /* Estrellas de progreso: la nueva salta y brilla */
+  .progreso .ok{display:inline-block;text-shadow:0 0 8px rgba(227,192,124,.7)}
+  .progreso .nueva{animation:estrella .6s cubic-bezier(.2,.8,.3,1.5)}
+  @keyframes estrella{0%{transform:scale(.2) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+
+  /* Mi plato: el alimento elegido da un saltito */
+  .herramienta.elegida{animation:saltito .35s ease}
+  @keyframes saltito{0%{transform:scale(1)}50%{transform:scale(1.18) translateY(-4px)}100%{transform:scale(1.08)}}
+  #pantalla-plato .herramienta.elegida{animation:saltito .35s ease}
+  .sello{animation:caerPlato .38s cubic-bezier(.2,.8,.3,1.4)}
+  @keyframes caerPlato{0%{transform:translate(-50%,-90%) scale(1.5);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+  /* Celebración: rayos dorados girando detrás del sello y entrada con rebote */
+  .tarjeta-fin::before{content:"";position:absolute;left:50%;top:-25px;width:240px;height:240px;
+    margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;z-index:-1;
+    background:repeating-conic-gradient(rgba(227,192,124,.55) 0 9deg,transparent 9deg 24deg);
+    -webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);
+    animation:girar 14s linear infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .medalla{position:relative;animation:medalla .6s cubic-bezier(.2,.8,.3,1.5) backwards .1s}
+  @keyframes medalla{from{transform:translateY(-30px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+  .tarjeta-fin h2{animation:aparecer .45s cubic-bezier(.2,.8,.3,1.5) backwards .25s}
+  .tarjeta-fin .trofeo{animation:respirar 2s ease-in-out infinite}
+
   /* Celebración */
   #celebracion{
     position:fixed;inset:0;display:none;place-items:center;z-index:20;
@@ -682,6 +765,32 @@ document.querySelectorAll("[data-ir]").forEach(function(b){
 
 /* ---------- Celebración ---------- */
 var finAccion=null;
+
+/* ---------- Efectos: chispas al acertar ---------- */
+var SIN_MOVIMIENTO=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function chispas(el,cantidad){
+  if(SIN_MOVIMIENTO||!el)return;
+  var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  var n=cantidad||14,tipos=["","oro","crema","estrella"];
+  for(var i=0;i<n;i++){
+    var s=document.createElement("span"),tipo=tipos[i%tipos.length];
+    s.className="chispa"+(tipo?" "+tipo:"");
+    if(tipo==="estrella")s.textContent="★";
+    var ang=(i/n)*Math.PI*2+Math.random()*.5,dist=38+Math.random()*44;
+    s.style.left=cx+"px";s.style.top=cy+"px";
+    s.style.setProperty("--dx",Math.round(Math.cos(ang)*dist)+"px");
+    s.style.setProperty("--dy",Math.round(Math.sin(ang)*dist)+"px");
+    document.body.appendChild(s);
+    (function(x){setTimeout(function(){x.remove()},760)})(s);
+  }
+}
+function escalonar(cont,paso){
+  var hijos=cont.children;
+  for(var i=0;i<hijos.length;i++)hijos[i].style.setProperty("--d",(i*paso)+"s");
+  setTimeout(function(){
+    for(var i=0;i<hijos.length;i++)hijos[i].style.removeProperty("--d");
+  },hijos.length*paso*1000+450);
+}
 function celebrar(titulo,texto,boton,accion,piezasConfeti){
   $("finTitulo").textContent=titulo;
   $("finTexto").textContent=texto;
@@ -736,6 +845,7 @@ function iniciarMemoria(nivel){
     c.addEventListener("click",function(){tocarCarta(c,alimento)});
     tablero.appendChild(c);
   });
+  escalonar(tablero,.035);
 }
 function tocarCarta(c,alimento){
   if(mem.bloqueo||c.classList.contains("volteada"))return;
@@ -746,6 +856,7 @@ function tocarCarta(c,alimento){
   var otra=mem.primera;mem.primera=null;
   if(otra.dataset.emoji===c.dataset.emoji){
     otra.classList.add("pareja");c.classList.add("pareja");
+    chispas(otra,10);chispas(c,14);
     otra.disabled=true;c.disabled=true;
     mem.hechas++;
     pintarEstrellas($("memProgreso"),mem.hechas,mem.total);
@@ -775,7 +886,8 @@ function tocarCarta(c,alimento){
 $("memReiniciar").addEventListener("click",function(){iniciarMemoria(mem.nivel)});
 function pintarEstrellas(el,hechas,total){
   var html="";
-  for(var i=0;i<total;i++)html+='<span class="'+(i<hechas?"ok":"")+'">★</span>';
+  for(var i=0;i<total;i++)html+='<span class="'+(i<hechas?"ok":"")+(i===hechas-1&&el.dataset.hechas!=String(hechas)?" nueva":"")+'">★</span>';
+  el.dataset.hechas=hechas;
   el.innerHTML=html;
 }
 
@@ -825,11 +937,12 @@ function nuevaRonda(){
     b.addEventListener("click",function(){tocarOpcion(b,alimento)});
     caja.appendChild(b);
   });
+  escalonar(caja,.045);
 }
 function tocarOpcion(b,alimento){
   if(enc.bloqueo)return;
   if(alimento[0]===enc.objetivo[0]){
-    enc.bloqueo=true;b.classList.add("bien");
+    enc.bloqueo=true;b.classList.add("bien");chispas(b,16);
     enc.ronda++;
     pintarEstrellas($("encProgreso"),enc.ronda,enc.total);
     $("encMensaje").textContent=FRASES[Math.floor(Math.random()*FRASES.length)];
@@ -1009,7 +1122,7 @@ function completarPieza(pieza){
   pieza.hecha=true;plato.hechas++;plato.fallos=0;
   $("platoVacio").style.display="none";
   $("plato").querySelectorAll(".pista-anillo").forEach(function(el){el.remove()});
-  ponerEn($("plato"),pieza.x,pieza.y,pieza.herramienta,1);
+  chispas(ponerEn($("plato"),pieza.x,pieza.y,pieza.herramienta,1),12);
   pintarFichas();
   pintarEstrellas($("platoProgreso"),plato.hechas,plato.modelo.length);
   
@@ -1293,7 +1406,7 @@ function tocarAdorno(i,el){
     return;
   }
   if(i===nav.secuencia[nav.paso]){
-    encenderAdorno(i,480);
+    encenderAdorno(i,480);chispas(el,10);
     nav.paso++;
     if(nav.paso>=nav.secuencia.length){
       nav.turno=false;nav.ronda++;
