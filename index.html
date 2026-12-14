@@ -7,7 +7,7 @@
 <meta name="description" content="Minijuegos tranquilos para niños en De Floriana. Sin sonido, sin anuncios.">
 <link rel="icon" href="data:,">
 <title>De Floriana · Juego infantil</title>
-<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, cartas que se dan la vuelta y chispas doradas al acertar.">
+<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, iconos dibujados, cartas que se dan la vuelta y chispas doradas al acertar.">
 <style>
   /* Tipografía del logotipo de De Floriana (la misma que la web, en ../fonts) */
   @font-face{font-family:'DejaVu Serif';src:url(fonts/DejaVuSerif.woff2) format('woff2'),url(fonts/DejaVuSerif.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
@@ -480,6 +480,20 @@
   .tarjeta-fin h2{animation:aparecer .45s cubic-bezier(.2,.8,.3,1.5) backwards .25s}
   .tarjeta-fin .trofeo{animation:respirar 2s ease-in-out infinite}
 
+  /* Iconos de los juegos en el menú (dibujos propios en SVG) */
+  .juego .icono .ico{width:60px;height:60px;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(43,29,18,.18))}
+  .juego .icono{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -3px 0 rgba(43,29,18,.08)}
+  .juego.especial .icono{box-shadow:inset 0 0 0 1.5px rgba(227,192,124,.45)}
+
+  /* Pie del menú */
+  .pie{display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 6px;padding-top:18px;
+    border-top:2px solid var(--linea);text-align:center}
+  .pie p{margin:0;font-size:.95rem;color:var(--castana)}
+  .restoratec{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;
+    color:var(--suave);font-size:.85rem;letter-spacing:.12em;text-decoration:none;opacity:.85}
+  .restoratec img{height:28px;width:auto;display:block}
+  .restoratec:hover{opacity:1}
+
   /* Celebración */
   #celebracion{
     position:fixed;inset:0;display:none;place-items:center;z-index:20;
@@ -550,28 +564,65 @@
     <p class="sub">🌿 En el jardín de De Floriana, mientras llega la comida.<br>Toca un juego para empezar</p>
     <nav class="menu" aria-label="Juegos">
       <button class="juego especial" id="juegoNavidad" data-ir="navidad">
-        <span class="icono" aria-hidden="true">🎄</span>
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 64 64" class="ico">
+          <rect x="29" y="50" width="6" height="8" rx="1.5" fill="var(--castana)"/>
+          <path d="M32 11 43 25h-5l9 12h-6l10 14H13l10-14h-6l9-12h-5Z" fill="#3d4c26" stroke="var(--miel)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M22 33q10 5 20-1M19 45q13 6 27-1" fill="none" stroke="var(--miel)" stroke-width="1.3" stroke-dasharray="2 2.4" opacity=".8"/>
+          <circle cx="27" cy="27" r="2.3" fill="var(--erizo)"/><circle cx="38" cy="37" r="2.4" fill="var(--crema)"/>
+          <circle cx="25" cy="41" r="2.4" fill="var(--miel)"/><circle cx="41" cy="47" r="2.3" fill="var(--erizo)"/><circle cx="31" cy="47" r="2" fill="var(--crema)"/>
+          <path d="M32 3.5l2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.3-4.3 2.3.9-4.8-3.5-3.3 4.8-.6Z" fill="var(--miel)" stroke="var(--erizo)" stroke-width=".8"/>
+        </svg></span>
         <span><span class="insignia">Especial Navidad</span><b>El árbol del jardín</b><span>Las lucecitas se encienden… ¡repítelas en orden!</span></span>
         <span class="flecha" aria-hidden="true">›</span>
       </button>
       <button class="juego" data-ir="memoria">
-        <span class="icono" aria-hidden="true">🃏</span>
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 64 64" class="ico">
+          <g transform="rotate(-12 24 34)"><rect x="9" y="14" width="28" height="38" rx="5" fill="var(--bosque)" stroke="var(--miel)" stroke-width="2"/>
+            <rect x="13" y="18" width="20" height="30" rx="3" fill="none" stroke="var(--miel)" stroke-width=".8" opacity=".6"/>
+            <text x="23" y="31" text-anchor="middle" fill="var(--miel)" style="font-family:'DejaVu Serif',Georgia,serif;font-size:10px">D</text>
+            <line x1="16.5" y1="33.6" x2="29.5" y2="33.6" stroke="var(--miel)" stroke-width=".8"/>
+            <text x="23" y="43" text-anchor="middle" fill="var(--miel)" style="font-family:'DejaVu Serif',Georgia,serif;font-size:10px">F</text></g>
+          <g transform="rotate(10 42 34)"><rect x="28" y="13" width="28" height="38" rx="5" fill="var(--papel)" stroke="var(--erizo)" stroke-width="2"/>
+            <path d="M42 42c-6-4-9-8-8-12.5 1-3.5 5-4.5 8-1.5 3-3 7-2 8 1.5 1 4.5-2 8.5-8 12.5Z" fill="var(--erizo)"/>
+            <path d="M42 28.5c0-3 1-5 3-6.5" fill="none" stroke="var(--musgo)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M45 22c3-1 5 0 6 2-3 1-5 0-6-2Z" fill="var(--musgo)"/></g>
+        </svg></span>
         <span><b>Parejas</b><span>Del huerto a la mesa: encuentra las dos iguales</span></span>
         <span class="flecha" aria-hidden="true">›</span>
       </button>
       <button class="juego" data-ir="encuentra">
-        <span class="icono" aria-hidden="true">🔍</span>
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 64 64" class="ico">
+          <path d="M41 41 54 54" stroke="var(--nuez)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M41 41 54 54" stroke="var(--castana)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="27" cy="27" r="17" fill="var(--papel)" stroke="var(--castana)" stroke-width="4"/>
+          <circle cx="27" cy="27" r="13" fill="none" stroke="var(--miel)" stroke-width="1" opacity=".8"/>
+          <path d="M27 37V24" stroke="var(--musgo)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M27 27c-6 0-9-3-9-8 6 0 9 3 9 8Z" fill="var(--hoja)"/>
+          <path d="M27 24c5 0 8-3 8-7-5 0-8 3-8 7Z" fill="var(--musgo)"/>
+          <path d="M17 21a11 11 0 0 1 6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+        </svg></span>
         <span><b>Encuentra</b><span>En la cocina vista: toca el alimento que te pido</span></span>
         <span class="flecha" aria-hidden="true">›</span>
       </button>
       <button class="juego" data-ir="plato">
-        <span class="icono" aria-hidden="true">🍽️</span>
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 64 64" class="ico">
+          <path d="M8 10v13M5 10v9q0 4 3 4t3-4v-9M8 23v31" fill="none" stroke="var(--castana)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M56 54V10q-6 6-6 18 0 4 6 4" fill="var(--castana)" stroke="var(--castana)" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="19.5" fill="var(--papel)" stroke="var(--linea)" stroke-width="2"/>
+          <circle cx="32" cy="32" r="13.5" fill="#fffdf6" stroke="var(--erizo)" stroke-width="1.2"/>
+          <text x="32" y="30.3" text-anchor="middle" fill="var(--erizo)" style="font-family:'DejaVu Serif',Georgia,serif;font-size:9px">D</text>
+          <line x1="26.5" y1="32.4" x2="37.5" y2="32.4" stroke="var(--erizo)" stroke-width=".7"/>
+          <text x="32" y="41.6" text-anchor="middle" fill="var(--erizo)" style="font-family:'DejaVu Serif',Georgia,serif;font-size:9px">F</text>
+        </svg></span>
         <span><b>Mi plato</b><span>Copia el plato del cocinero, nivel a nivel</span></span>
         <span class="flecha" aria-hidden="true">›</span>
       </button>
     </nav>
-    <div class="jardin" aria-hidden="true"><span class="hojas">🍃</span><span class="df"></span><span class="hojas">🍃</span></div>
-    <div class="firma"><p class="nota">Juegos tranquilos, sin anuncios y sin sonido.<br>Con cariño, de la cocina de De Floriana.</p></div>
+    <footer class="pie">
+      <p>Con cariño del equipo De Floriana</p>
+      <!-- Logo de Restoratec: sustituir el texto por <img src="restoratec.png" alt="Restoratec"> cuando esté el archivo -->
+      <a class="restoratec" href="https://restoratec.com" target="_blank" rel="noopener">Restoratec</a>
+    </footer>
   </main>
 
   <!-- ===== Memoria ===== -->
