@@ -7,7 +7,7 @@
 <meta name="description" content="Minijuegos tranquilos para niños en De Floriana. Sin sonido, sin anuncios.">
 <link rel="icon" href="data:,">
 <title>De Floriana · Juego infantil</title>
-<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, iconos dibujados, cartas que se dan la vuelta y chispas doradas al acertar.">
+<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, iconos dibujados, plato de porcelana con bajoplato dorado y chispas doradas al acertar.">
 <style>
   /* Tipografía del logotipo de De Floriana (la misma que la web, en ../fonts) */
   @font-face{font-family:'DejaVu Serif';src:url(fonts/DejaVuSerif.woff2) format('woff2'),url(fonts/DejaVuSerif.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
@@ -520,6 +520,61 @@
     #pantalla-menu{padding-bottom:4px}
   }
 
+  /* ===== Menú en el móvil: ocupa justo la pantalla (sin hueco abajo) ===== */
+  @media (max-width:600px){
+    body.modo-menu .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+    body.modo-menu #pantalla-menu.activa{flex:1;display:flex;flex-direction:column}
+    body.modo-menu .menu{flex:1;display:flex;flex-direction:column}
+    body.modo-menu .menu .juego{flex:1 1 0;min-height:66px;max-height:150px}
+    body.modo-menu .pie{margin-top:12px}
+  }
+  @media (max-width:600px) and (min-height:700px){
+    body.modo-menu #pantalla-menu h1{font-size:1.6rem;margin:.55em 0 .15em}
+    body.modo-menu #pantalla-menu .sub{font-size:.9rem;margin-bottom:14px}
+    body.modo-menu .menu{gap:12px}
+    body.modo-menu .juego .icono{width:60px;height:60px}
+    body.modo-menu .juego .icono .ico{width:48px;height:48px}
+    body.modo-menu .juego b{font-size:1.2rem}
+    body.modo-menu .juego span{font-size:.86rem}
+    body.modo-menu .pie{margin-top:18px;padding-top:14px}
+  }
+
+  /* ===== Mi plato más real: porcelana sobre bajoplato dorado, comida con
+     sombra de verdad y los alimentos servidos en cuencos ===== */
+  #plato,#pantalla-plato #plato{
+    background:
+      radial-gradient(circle at 50% 50%,transparent 0 60.5%,rgba(185,130,47,.55) 61% 61.8%,transparent 62.4%),
+      radial-gradient(circle at 38% 30%,#fff 0%,#fffdf8 30%,#fbf5ea 52%,transparent 53%),
+      radial-gradient(circle at 50% 50%,#f6eddc 0 54%,#fffaf1 58%,#f3e8d3 74%,#fffbf3 86%,#e9dcc2 100%);
+    border:none;
+    box-shadow:0 0 0 5px var(--miel),0 0 0 7px var(--erizo),0 16px 28px rgba(43,29,18,.34),
+      inset 0 -6px 14px rgba(122,82,48,.16),inset 0 5px 10px rgba(255,255,255,.9)}
+  #pantalla-plato #plato{width:min(80vw,40vh);width:min(calc(100cqw - 22px),calc(100cqh - 22px),420px)}
+  #pantalla-plato .plato-zona{
+    background:radial-gradient(ellipse 60% 58% at 50% 54%,rgba(122,82,48,.18),transparent 72%)}
+  #platoModelo,#pantalla-plato #platoModelo{
+    background:
+      radial-gradient(circle at 38% 30%,#fff 0%,#fffdf8 30%,#fbf5ea 52%,transparent 53%),
+      radial-gradient(circle at 50% 50%,#f6eddc 0 54%,#fffaf1 58%,#f3e8d3 74%,#fffbf3 86%,#e9dcc2 100%);
+    border:3px solid var(--miel);box-shadow:0 0 0 1.5px var(--erizo),0 6px 12px rgba(43,29,18,.25)}
+  /* La comida apoyada en el plato: sombra de contacto, sin efecto pegatina */
+  .sello{filter:drop-shadow(0 1px 0 rgba(43,29,18,.25)) saturate(1.05)}
+  .sello::before{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:24%;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(60,38,20,.42),rgba(60,38,20,.16) 60%,transparent);z-index:-1}
+  /* Cuencos de porcelana en la paleta y en las fichas */
+  #pantalla-plato .herramienta,.herramienta{border-radius:50%;border:none;
+    background:radial-gradient(circle at 50% 38%,#efe3cb 0 44%,#fffaf1 56%,#fff 66%,#eadcc0 100%);
+    box-shadow:0 3px 5px rgba(43,29,18,.22),inset 0 -3px 5px rgba(122,82,48,.18),inset 0 2px 3px rgba(255,255,255,.9)}
+  #pantalla-plato .herramienta.elegida,.herramienta.elegida{
+    box-shadow:0 0 0 3px var(--miel),0 0 0 4.5px var(--erizo),0 4px 8px rgba(43,29,18,.28),inset 0 -3px 5px rgba(122,82,48,.18)}
+  #pantalla-plato .paleta{background:linear-gradient(180deg,rgba(242,230,208,.75),rgba(226,207,174,.6));
+    border:1.5px solid rgba(185,130,47,.35)}
+  #pantalla-plato .ficha,.ficha{border-radius:50%;border:none;
+    background:radial-gradient(circle at 50% 38%,#efe3cb 0 44%,#fffaf1 56%,#fff 66%,#eadcc0 100%);
+    box-shadow:0 2px 4px rgba(43,29,18,.2),inset 0 -2px 4px rgba(122,82,48,.16)}
+  .ficha.siguiente{box-shadow:0 0 0 3px var(--miel),0 0 0 4.5px var(--erizo),0 2px 4px rgba(43,29,18,.2)}
+  .ficha.hecha{opacity:.4}
+
   /* Celebración */
   #celebracion{
     position:fixed;inset:0;display:none;place-items:center;z-index:20;
@@ -546,7 +601,7 @@
   }
 </style>
 </head>
-<body>
+<body class="modo-menu">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="s-globo" viewBox="0 0 100 100"><path d="M50 4C25 4 12 24 14 43c2 16 18 26 26 35h20c8-9 24-19 26-35C88 24 75 4 50 4Z"/><path d="M40 78l3 8M60 78l-3 8" stroke="currentColor" stroke-width="2.5"/><rect x="40" y="86" width="20" height="11" rx="2"/></symbol>
   <symbol id="s-helado" viewBox="0 0 100 100"><path d="M33 47h34L50 97Z"/><circle cx="39" cy="40" r="15"/><circle cx="61" cy="40" r="15"/><circle cx="50" cy="26" r="15"/><circle cx="52" cy="8" r="5"/></symbol>
@@ -712,7 +767,7 @@
       </div>
     </div>
     <p class="plato-mensaje" id="platoMensaje"></p>
-    <div class="paleta" id="paleta" aria-label="Alimentos y salsas"></div>
+    <div class="paleta" id="paleta" aria-label="Alimentos"></div>
   </section>
 
 
@@ -833,6 +888,7 @@ function ir(nombre){
     $("pantalla-"+p).classList.toggle("activa",p===nombre);
   });
   document.body.classList.toggle("modo-plato",nombre==="plato");
+  document.body.classList.toggle("modo-menu",nombre==="menu");
   window.scrollTo(0,0);
   if(nombre==="memoria")iniciarMemoria(mem.nivel);
   if(nombre==="encuentra")iniciarEncuentra(enc.nivel);
@@ -1051,9 +1107,9 @@ var HERRAMIENTAS=[
   {emoji:"🥦",nombre:"Brócoli"},{emoji:"🍅",nombre:"Tomate"},{emoji:"🧀",nombre:"Queso"},
   {emoji:"🍋",nombre:"Limón"},{emoji:"🍄",nombre:"Seta"},{emoji:"🥑",nombre:"Aguacate"},
   {emoji:"🍒",nombre:"Cerezas"},{emoji:"🌽",nombre:"Maíz"},{emoji:"🥚",nombre:"Huevo"},
-  {emoji:"🌼",nombre:"Flor"},{emoji:"🍃",nombre:"Hoja"},
-  {color:"#c0392b",nombre:"Salsa roja"},{color:"#e9a13b",nombre:"Salsa naranja"},
-  {color:"#5b7f3c",nombre:"Salsa verde"},{color:"#7d4a7e",nombre:"Salsa morada"}
+  {emoji:"🌼",nombre:"Flor"},{emoji:"🍍",nombre:"Piña"},
+  {emoji:"🍊",nombre:"Naranja"},{emoji:"🍐",nombre:"Pera"},
+  {emoji:"🥝",nombre:"Kiwi"},{emoji:"🍌",nombre:"Plátano"}
 ];
 function claveHerramienta(h){return h.emoji||h.color}
 var herramienta=HERRAMIENTAS[0];
@@ -1109,7 +1165,7 @@ function ponerEn(contenedor,xPct,yPct,h,escala){
   var el=document.createElement("span");
   if(h.emoji){
     el.className="sello";el.textContent=h.emoji;
-    el.style.fontSize=medida((48+Math.random()*8)*(escala||1),contenedor);
+    el.style.fontSize=medida((60+Math.random()*8)*(escala||1),contenedor);
     el.style.rotate=(Math.random()*18-9)+"deg";
   }else{
     el.className="mancha";el.style.background=h.color;
@@ -1151,7 +1207,7 @@ function nuevaMision(nivel){
   /* Modelo visible en miniatura */
   var modelo=$("platoModelo");modelo.innerHTML="";
   plato.modelo.forEach(function(pieza){
-    ponerEn(modelo,pieza.x,pieza.y,pieza.herramienta,1.45);
+    ponerEn(modelo,pieza.x,pieza.y,pieza.herramienta,1.3);
   });
   /* Paleta: lo que hace falta + distracciones que crecen con el nivel */
   var necesarias=[],vistas={};
