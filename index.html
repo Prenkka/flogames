@@ -631,6 +631,14 @@ const ESPECIAL_NAVIDAD = true;
   bv.addEventListener("click",quitar);
   setTimeout(quitar,1600);
 })();
+
+/* Sin conexión: el navegador guarda el juego en el móvil la primera vez
+   (sw.js, en esta misma carpeta). No hay que instalar nada. */
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  window.addEventListener("load",function(){
+    try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+  });
+}
 var $=function(id){return document.getElementById(id)};
 var ALIMENTOS=[
   ["🍎","la manzana"],["🍐","la pera"],["🍓","la fresa"],["🍇","las uvas"],
