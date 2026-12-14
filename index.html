@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Minijuegos tranquilos para niños en De Floriana. Sin sonido, sin anuncios.">
+<link rel="icon" href="data:,">
+<title>De Floriana · Juego infantil</title>
+<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, tipografía serif y portada oscura con siluetas.">
+<style>
+  /* Tipografía del logotipo de De Floriana (la misma que la web, en ../fonts) */
+  @font-face{font-family:'DejaVu Serif';src:url(fonts/DejaVuSerif.woff2) format('woff2'),url(fonts/DejaVuSerif.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'DejaVu Serif';src:url(fonts/DejaVuSerif-Bold.woff2) format('woff2'),url(fonts/DejaVuSerif-Bold.ttf) format('truetype');font-weight:700 900;font-style:normal;font-display:swap}
+  @font-face{font-family:'DejaVu Serif';src:url(fonts/DejaVuSerif-Italic.woff2) format('woff2'),url(fonts/DejaVuSerif-Italic.ttf) format('truetype');font-weight:400;font-style:italic;font-display:swap}
+  /* ===== Identidad De Floriana (misma paleta que su web) =====
+     Para otro restaurante: cambia estas variables, el logo de la
+     cabecera (busca "logo-floriana") y el nombre "De Floriana". */
+  :root{
+    --bosque:#20170f; --bosque-2:#2e2117; --musgo:#6b5a3a; --hoja:#9a7b4f;
+    --castana:#7a5230; --nuez:#2b1d12; --erizo:#b9822f; --miel:#e3c07c;
+    --crema:#f2e6d0; --papel:#f8eedc; --tinta:#2f2016; --suave:#6f5844; --linea:#e2cfae;
+    /* alias usados por el juego */
+    --crema2:var(--crema); --madera:var(--castana); --madera-osc:var(--nuez);
+    --verde:var(--musgo); --verde-claro:#eadfc2; --marron:var(--nuez); --texto:var(--tinta);
+    --tarjeta:var(--papel); --borde:var(--linea); --acento:var(--erizo);
+    --sombra:0 4px 0 rgba(43,29,18,.18);
+    --serif:'DejaVu Serif',Georgia,'Times New Roman',serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--serif);
+    background:
+      linear-gradient(180deg,rgba(122,82,48,.14),rgba(122,82,48,.26)),var(--crema);
+    color:var(--texto); min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    touch-action:manipulation; user-select:none; -webkit-user-select:none;
+    overflow-x:hidden;
+  }
+  button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;min-height:44px}
+  button:focus-visible{outline:4px solid var(--erizo);outline-offset:2px}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 28px}
+
+  /* Cabecera De Floriana: banda bosque con el monograma DF */
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 -16px;padding:12px 18px 14px;
+    background:linear-gradient(180deg,var(--bosque-2),var(--bosque));
+    border-bottom:3px solid var(--miel)}
+  .logo{display:flex;align-items:center;gap:13px;color:var(--crema)}
+  .logo img{height:52px;width:auto;display:block}
+  .logo .nombre{font-family:var(--serif);font-size:1.45rem;font-weight:700;letter-spacing:.02em;line-height:1.05}
+  .logo small{display:block;font-family:var(--serif);font-size:.68rem;font-weight:400;
+    color:var(--miel);letter-spacing:.22em;margin-top:3px}
+
+  h1{font-family:var(--serif);font-size:1.9rem;margin:.35em 0 .1em;color:var(--madera-osc);text-align:center;line-height:1.15}
+  .sub{text-align:center;margin:0 0 18px;font-size:.95rem;line-height:1.35;color:var(--suave)}
+
+  /* Menú principal */
+  .menu{display:grid;gap:14px}
+  .juego{
+    display:flex;align-items:center;gap:16px;text-align:left;width:100%;
+    background:var(--tarjeta);border:2px solid var(--borde);border-radius:24px;
+    padding:18px;box-shadow:var(--sombra);transition:transform .12s}
+  .juego:active{transform:scale(.98)}
+  .juego .icono{
+    font-size:2.6rem;width:76px;height:76px;flex:none;display:grid;place-items:center;
+    border-radius:20px;line-height:1}
+  .juego:nth-child(2) .icono{background:#eadfc2}
+  .juego:nth-child(3) .icono{background:rgba(227,192,124,.45)}
+  .juego:nth-child(4) .icono{background:rgba(185,130,47,.22)}
+  .juego b{display:block;font-size:1.25rem;color:var(--madera-osc)}
+  .juego span{font-size:.9rem;line-height:1.3;color:var(--suave)}
+  .juego .flecha{margin-left:auto;font-size:1.6rem;color:var(--acento);flex:none}
+  .jardin{display:flex;align-items:center;gap:12px;margin:22px 6px 0;color:var(--hoja)}
+  .jardin::before,.jardin::after{content:"";flex:1;border-top:2px solid var(--linea)}
+  .jardin span{font-size:1.15rem;letter-spacing:.5em}
+  .nota{text-align:center;color:var(--hoja);font-size:.9rem;margin-top:20px}
+
+  /* Pantallas de juego */
+  .pantalla{display:none}
+  .pantalla.activa{display:block;animation:entrar .25s ease}
+  @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .barra{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .volver{
+    background:var(--tarjeta);border:2px solid var(--borde);border-radius:999px;
+    padding:8px 18px 8px 12px;font-size:1.05rem;font-weight:700;color:var(--madera-osc);
+    box-shadow:var(--sombra)}
+  .volver:active{transform:translateY(2px);box-shadow:none}
+  .nivel{margin-left:auto;background:rgba(227,192,124,.5);color:var(--nuez);
+    font-weight:800;border-radius:999px;padding:7px 14px;font-size:.95rem}
+  .consigna{font-family:var(--serif);text-align:center;font-size:1.45rem;font-weight:800;color:var(--madera-osc);margin:10px 0 4px;line-height:1.25}
+  .consigna .grande{font-size:2.6rem;vertical-align:-.35em}
+  .progreso{text-align:center;font-size:1.5rem;letter-spacing:.35em;min-height:1.6em;color:rgba(122,82,48,.32)}
+  .progreso .ok{color:var(--erizo)}
+
+  /* Memoria */
+  .tablero{display:grid;gap:10px;justify-content:center;margin-top:8px}
+  .tablero.c3{grid-template-columns:repeat(3,min(27vw,118px))}
+  .tablero.c4{grid-template-columns:repeat(4,min(20.5vw,96px))}
+  .tablero.densa{gap:7px}
+  .tablero.densa .carta{font-size:2.15rem;border-radius:14px}
+  .tablero.densa .carta::after{font-size:1.35rem}
+  .progreso{overflow-wrap:anywhere}
+  .carta{
+    aspect-ratio:3/3.6;border-radius:18px;font-size:2.9rem;line-height:1;
+    display:grid;place-items:center;position:relative;
+    background:linear-gradient(160deg,var(--bosque-2),var(--bosque));color:var(--miel);
+    border:3px solid var(--hoja);box-shadow:var(--sombra);
+    transition:transform .18s,background .18s}
+  .carta::after{content:"🌿";font-size:1.9rem;opacity:.9}
+  .carta.volteada{background:var(--tarjeta);border-color:var(--borde)}
+  .carta.volteada::after{content:none}
+  .carta.pareja{background:rgba(227,192,124,.45);border-color:var(--erizo);animation:pop .35s ease}
+  .carta:active{transform:scale(.95)}
+  @keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+  /* Encuentra */
+  .opciones{display:grid;gap:12px;margin-top:10px}
+  .opciones.c2{grid-template-columns:repeat(2,1fr)}
+  .opciones.c3{grid-template-columns:repeat(3,1fr)}
+  .opciones.c4{grid-template-columns:repeat(4,1fr);gap:9px}
+  .opciones.c4 .opcion{font-size:2.15rem;border-radius:17px}
+  .opcion{
+    aspect-ratio:1;border-radius:22px;font-size:3.4rem;line-height:1;
+    background:var(--tarjeta);border:3px solid var(--borde);box-shadow:var(--sombra);
+    display:grid;place-items:center;transition:transform .12s}
+  .opciones.c3 .opcion{font-size:2.7rem}
+  .opcion:active{transform:scale(.94)}
+  .opcion.bien{background:rgba(227,192,124,.45);border-color:var(--erizo);animation:pop .4s ease}
+  .opcion.mal{animation:balanceo .4s ease;opacity:.55}
+  @keyframes balanceo{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+  .mensaje{text-align:center;font-size:1.25rem;font-weight:700;color:var(--castana);min-height:1.5em;margin-top:14px}
+
+  /* Plato: protagonista grande, alimentos muy visibles para dedos pequeños */
+  #pantalla-plato .consigna{font-size:1.65rem;margin-top:14px}
+  #pantalla-plato .progreso{font-size:1.75rem;letter-spacing:.28em}
+  .plato-zona{display:grid;place-items:center;margin:10px 0 6px;padding:10px 0 4px;
+    background:radial-gradient(ellipse 78% 72% at 50% 52%,rgba(227,192,124,.34),transparent 72%)}
+  #plato{
+    position:relative;width:min(90vw,390px);aspect-ratio:1;border-radius:50%;
+    background:
+      radial-gradient(circle,transparent 0 57%,rgba(185,130,47,.16) 58% 59%,transparent 60%),
+      radial-gradient(circle,#fffdf6 0 52%,var(--crema) 53% 68%,var(--papel) 69% 100%);
+    border:5px solid var(--borde);
+    box-shadow:0 14px 30px rgba(93,58,30,.24),inset 0 0 0 12px rgba(227,210,174,.38),inset 0 0 42px rgba(227,192,124,.22);
+    cursor:pointer;overflow:hidden}
+  #plato .vacio{position:absolute;inset:0;display:grid;place-items:center;
+    color:var(--hoja);font-size:1.3rem;font-weight:800;text-align:center;padding:20%;line-height:1.35}
+  .sello{position:absolute;transform:translate(-50%,-50%);line-height:1;pointer-events:none;
+    animation:pop .3s ease;filter:drop-shadow(0 3px 3px rgba(93,58,30,.28))}
+  .mancha{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+    pointer-events:none;opacity:.78;animation:pop .3s ease;box-shadow:inset 0 0 0 4px rgba(255,255,255,.22)}
+  .paleta{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:14px;
+    padding:14px 10px;border:2px solid rgba(226,207,174,.9);border-radius:28px;
+    background:linear-gradient(180deg,rgba(248,238,220,.82),rgba(242,230,208,.72));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+  .herramienta{
+    width:74px;height:74px;border-radius:22px;font-size:2.75rem;line-height:1;
+    background:linear-gradient(180deg,#fffaf0,var(--tarjeta));border:3px solid var(--borde);display:grid;place-items:center;
+    box-shadow:0 5px 0 rgba(43,29,18,.16);transition:transform .12s,border-color .12s,background .12s}
+  .herramienta:active{transform:scale(.92)}
+  .herramienta.elegida{border-color:var(--erizo);background:rgba(227,192,124,.52);transform:scale(1.1);box-shadow:0 0 0 4px rgba(227,192,124,.5),0 5px 0 rgba(43,29,18,.16)}
+  .herramienta .punto{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 5px rgba(255,255,255,.24)}
+  .acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btn{
+    border-radius:999px;padding:13px 24px;font-size:1.12rem;font-weight:800;
+    background:var(--tarjeta);border:2px solid var(--borde);color:var(--madera-osc);
+    box-shadow:var(--sombra)}
+  .btn:active{transform:translateY(2px);box-shadow:none}
+  .btn.principal{background:var(--erizo);border-color:var(--castana);color:#fff}
+  .btn[hidden]{display:none}
+
+  /* Misión del plato: modelo grande y claro + lo que falta */
+  .mision{display:flex;align-items:center;gap:16px;justify-content:center;margin:6px 0 2px;
+    padding:14px 12px;border:2px solid rgba(226,207,174,.95);border-radius:30px;
+    background:linear-gradient(180deg,rgba(248,238,220,.9),rgba(242,230,208,.68));
+    box-shadow:0 5px 0 rgba(43,29,18,.1),inset 0 1px 0 rgba(255,255,255,.7)}
+  .modelo-zona{text-align:center;flex:none}
+  .modelo-zona .rotulo{font-family:var(--serif);font-weight:800;color:var(--castana);font-size:1.12rem;margin-bottom:7px}
+  #platoModelo{
+    position:relative;width:min(40vw,168px);aspect-ratio:1;border-radius:50%;margin:0 auto;
+    background:
+      radial-gradient(circle,transparent 0 57%,rgba(185,130,47,.16) 58% 59%,transparent 60%),
+      radial-gradient(circle,#fffdf6 0 52%,var(--crema) 53% 68%,var(--papel) 69% 100%);
+    border:4px solid var(--erizo);overflow:hidden;
+    box-shadow:0 8px 18px rgba(93,58,30,.22),inset 0 0 0 8px rgba(227,210,174,.38)}
+  .mision-info{min-width:0;flex:1}
+  .mision-info .falta{font-weight:800;color:var(--madera-osc);margin:0 0 9px;font-size:1.18rem}
+  .fichas{display:flex;flex-wrap:wrap;gap:8px;max-width:270px}
+  .ficha{
+    width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:2rem;line-height:1;
+    background:linear-gradient(180deg,#fffaf0,var(--tarjeta));border:3px solid var(--borde);
+    box-shadow:0 3px 0 rgba(43,29,18,.13)}
+  .ficha .punto{width:31px;height:31px;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.24)}
+  .ficha.hecha{opacity:.42;background:rgba(227,192,124,.55);border-color:var(--erizo)}
+  .ficha.siguiente{border-color:var(--erizo);box-shadow:0 0 0 4px rgba(227,192,124,.68),0 3px 0 rgba(43,29,18,.13);transform:scale(1.06)}
+  .pista-anillo{
+    position:absolute;width:25%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+    border:5px dashed var(--erizo);pointer-events:none;animation:latir 1s ease-in-out infinite;z-index:3;
+    background:rgba(227,192,124,.14)}
+  @keyframes latir{0%,100%{scale:.82;opacity:.55}50%{scale:1.08;opacity:1}}
+  .herramienta.pista{animation:latir .8s ease-in-out infinite;border-color:var(--erizo)}
+  #plato.temblor{animation:balanceo .4s ease}
+  .plato-mensaje{text-align:center;font-size:1.3rem;font-weight:800;color:var(--castana);min-height:1.45em;margin:10px 0 0;line-height:1.3}
+  @media (max-width:380px){
+    .mision{gap:11px;padding:12px 9px}
+    #platoModelo{width:min(39vw,150px)}
+    .ficha{width:50px;height:50px;font-size:1.85rem}
+    .herramienta{width:70px;height:70px;font-size:2.55rem}
+  }
+
+
+  /* Especial Navidad (de temporada: ver ESPECIAL_NAVIDAD en el script) */
+  .juego.especial{
+    background:linear-gradient(150deg,var(--bosque-2),var(--bosque));
+    border-color:var(--miel);box-shadow:0 4px 0 rgba(185,130,47,.45),0 0 0 3px rgba(227,192,124,.25)}
+  .juego.especial b{color:var(--crema)}
+  .juego.especial span{color:var(--miel)}
+  .juego.especial .icono{background:rgba(227,192,124,.22)}
+  .juego.especial .insignia{
+    display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.14em;
+    color:var(--bosque);background:var(--miel);border-radius:999px;
+    padding:2px 10px;margin-bottom:5px;text-transform:uppercase}
+  .arbol-zona{display:grid;place-items:center;margin-top:4px;
+    background:radial-gradient(ellipse 82% 72% at 50% 44%,rgba(227,192,124,.38),transparent 72%)}
+  #arbol{position:relative;width:min(90vw,368px);height:min(114vw,462px)}
+  .copa{position:absolute;left:50%;transform:translateX(-50%);
+    clip-path:polygon(50% 0,100% 100%,0 100%);
+    background:
+      radial-gradient(circle at 30% 62%,rgba(227,192,124,.55) 0 2.5px,transparent 3.5px),
+      radial-gradient(circle at 66% 48%,rgba(242,230,208,.5) 0 2px,transparent 3px),
+      radial-gradient(circle at 52% 80%,rgba(227,192,124,.45) 0 2.5px,transparent 3.5px),
+      radial-gradient(circle at 80% 78%,rgba(185,130,47,.5) 0 2px,transparent 3px),
+      radial-gradient(circle at 18% 86%,rgba(242,230,208,.4) 0 2px,transparent 3px),
+      repeating-linear-gradient(168deg,rgba(255,255,255,.045) 0 7px,transparent 7px 15px),
+      repeating-linear-gradient(12deg,rgba(0,0,0,.10) 0 6px,transparent 6px 14px),
+      linear-gradient(180deg,#55663a 0%,#3d4c26 55%,#2c3a1b 100%);
+    filter:drop-shadow(0 6px 7px rgba(43,29,18,.28))}
+  .copa.c1{top:6%;width:52%;height:34%}
+  .copa.c2{top:26%;width:73%;height:38%}
+  .copa.c3{top:48%;width:93%;height:40%}
+  .tronco{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);
+    width:11%;height:11%;border-radius:0 0 9px 9px;
+    background:
+      repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 9px),
+      linear-gradient(180deg,#8a5f36,var(--castana) 55%,var(--nuez));
+    box-shadow:inset 0 3px 4px rgba(242,230,208,.25)}
+  .suelo{position:absolute;left:3%;right:3%;bottom:0;height:6%;
+    background:radial-gradient(ellipse at 50% 50%,rgba(227,192,124,.6),transparent 70%)}
+  /* Adornos dibujados a medida (SVG propios, nada de emoticonos):
+     volumen con degradados, brillo especular y borde dorado fino. */
+  .adorno{
+    position:absolute;transform:translate(-50%,-50%);width:74px;height:74px;
+    padding:0;display:grid;place-items:center;z-index:2;
+    transition:transform .18s ease,filter .18s ease;
+    filter:drop-shadow(0 4px 5px rgba(43,29,18,.38)) saturate(.92)}
+  .adorno svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+  .adorno::before{content:"";position:absolute;inset:-26%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,214,140,.95) 0%,rgba(227,192,124,.55) 38%,transparent 70%);
+    opacity:0;transition:opacity .18s ease;pointer-events:none;z-index:-1}
+  .adorno:active{transform:translate(-50%,-50%) scale(.93)}
+  .adorno.brilla{
+    transform:translate(-50%,-50%) scale(1.3);z-index:3;
+    filter:drop-shadow(0 0 14px rgba(255,205,110,.95)) drop-shadow(0 6px 8px rgba(43,29,18,.35)) saturate(1.25) brightness(1.14)}
+  .adorno.brilla::before{opacity:1}
+  .adorno.estrella{width:88px;height:88px}
+  .adorno.mal{animation:balanceoNav .4s ease;opacity:.65}
+  @keyframes balanceoNav{0%,100%{transform:translate(-50%,-50%) rotate(0)}25%{transform:translate(-50%,-50%) rotate(-9deg)}75%{transform:translate(-50%,-50%) rotate(9deg)}}
+  .nav-mensaje{text-align:center;font-size:1.3rem;font-weight:800;color:var(--castana);
+    min-height:1.45em;margin:8px 0 0;line-height:1.3}
+
+  /* ===== Portada: siluetas difuminadas de cosas que gustan a los niños =====
+     Globo, cometa, mariposa, helado, conejo, osito, caracol, avión de
+     papel, estrellas y nube, en miel sobre el fondo oscuro de la portada. */
+  .bv-siluetas{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--miel)}
+  .bv-siluetas .sil{position:absolute;height:auto;aspect-ratio:1;fill:currentColor;opacity:0;
+    filter:blur(1.5px);rotate:var(--r);animation:silIn 1.1s ease forwards}
+  .bv-siluetas .sil:nth-child(2n){animation-delay:.15s}
+  .bv-siluetas .sil:nth-child(3n){animation-delay:.3s}
+  @keyframes silIn{from{opacity:0;translate:0 12px}to{opacity:.16;translate:0 0}}
+  #bienvenida>*:not(.bv-siluetas){position:relative}
+  .wrap{position:relative;z-index:1}
+
+  /* ===== Fondo de los juegos: crema tostado con el logo DF repartido =====
+     Sin rayas. Tono más oscuro sacado de la paleta (crema con velo castaña)
+     y monogramas DF colocados al azar (sin pisarse) con poca opacidad. */
+  #fondo-logos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% -5%,rgba(227,192,124,.45),transparent 65%),
+      radial-gradient(ellipse 90% 60% at 50% 110%,rgba(122,82,48,.22),transparent 70%),
+      linear-gradient(180deg,rgba(122,82,48,.14),rgba(122,82,48,.26)),var(--crema)}
+  #fondo-logos .df{position:absolute;color:var(--castana);opacity:.1;transform:translate(-50%,-50%)}
+
+  /* ===== Mi plato compacto: todo en una pantalla, sin desplazar ===== */
+  body.modo-plato{overflow:hidden}
+  body.modo-plato .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;
+    padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  body.modo-plato header{padding:6px 16px 7px;border-bottom-width:2px}
+  body.modo-plato .logo{gap:10px}
+  body.modo-plato .logo img{height:32px}
+  body.modo-plato .logo .nombre{font-size:1.08rem}
+  body.modo-plato .logo small{font-size:.56rem;margin-top:1px}
+  #pantalla-plato.activa{display:flex;flex-direction:column;flex:1;min-height:0}
+  #pantalla-plato .barra{margin:8px 0 7px;gap:6px}
+  #pantalla-plato .volver{padding:6px 13px 6px 10px;font-size:.98rem;min-height:42px}
+  #pantalla-plato .nivel{margin-left:0;padding:6px 11px;font-size:.85rem;white-space:nowrap}
+  .plato-acciones{display:flex;gap:6px;margin-left:auto}
+  .btn.mini{width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;
+    font-size:1.25rem;line-height:1;box-shadow:0 3px 0 rgba(43,29,18,.16)}
+  .btn.mini[hidden]{display:none}
+  #pantalla-plato .consigna,#pantalla-plato .progreso{display:none}
+  #pantalla-plato .mision{margin:0;padding:8px 10px;gap:12px;border-radius:22px;justify-content:flex-start}
+  #pantalla-plato .modelo-zona .rotulo{font-size:.82rem;margin-bottom:3px}
+  #pantalla-plato #platoModelo{width:clamp(70px,13dvh,124px);border-width:3px;
+    box-shadow:0 5px 12px rgba(93,58,30,.2),inset 0 0 0 5px rgba(227,210,174,.38);container-type:inline-size}
+  #pantalla-plato .mision-info .falta{font-size:.95rem;margin:0 0 5px}
+  #pantalla-plato .fichas{gap:5px;max-width:none}
+  #pantalla-plato .ficha{width:38px;height:38px;border-radius:12px;font-size:1.4rem;box-shadow:0 2px 0 rgba(43,29,18,.13)}
+  #pantalla-plato .ficha .punto{width:22px;height:22px}
+  #pantalla-plato .plato-zona{flex:1;min-height:0;margin:6px 0 0;padding:0;container-type:size}
+  #pantalla-plato #plato{width:min(80vw,40vh);width:min(100cqw,100cqh,430px);border-width:4px;container-type:inline-size}
+  #pantalla-plato #plato .vacio{font-size:1.1rem}
+  #pantalla-plato .plato-mensaje{font-size:.98rem;line-height:1.25;height:2.5em;min-height:0;margin:4px 0;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #pantalla-plato .paleta{margin:0;padding:7px;gap:5px;border-radius:20px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+  #pantalla-plato .herramienta{width:auto;height:auto;aspect-ratio:1;max-height:60px;margin:auto;width:100%;
+    max-width:60px;border-radius:13px;font-size:1.65rem;border-width:2px;box-shadow:0 3px 0 rgba(43,29,18,.16)}
+  #pantalla-plato .herramienta.elegida{transform:scale(1.08)}
+  #pantalla-plato .herramienta .punto{width:26px;height:26px}
+  /* Móviles bajos: se esconde la cabecera y se aprietan los rótulos para
+     que el plato siga siendo grande */
+  @media (max-height:640px){
+    body.modo-plato header{display:none}
+    #pantalla-plato .barra{margin:6px 0 5px}
+    #pantalla-plato .modelo-zona .rotulo,#pantalla-plato .mision-info .falta{display:none}
+    #pantalla-plato .mision{padding:6px 8px;gap:10px}
+    #pantalla-plato #platoModelo{width:clamp(64px,13dvh,90px)}
+    #pantalla-plato .ficha{width:33px;height:33px;font-size:1.2rem;border-radius:10px}
+    #pantalla-plato .ficha .punto{width:19px;height:19px}
+    #pantalla-plato .plato-mensaje{height:1.3em;-webkit-line-clamp:1;margin:3px 0}
+  }
+
+  /* ===== Marca De Floriana dentro de los juegos =====
+     El monograma DF se toma del logo de la cabecera (el script copia su
+     imagen a --df) y se pinta como máscara con los colores de la casa. */
+  .df{display:inline-block;width:1em;aspect-ratio:150/143;background:currentColor;
+    -webkit-mask:var(--df) center/contain no-repeat;mask:var(--df) center/contain no-repeat}
+
+  /* Portada al abrir desde el NFC: logo grande un momento y se va sola */
+  #bienvenida{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;
+    gap:16px;text-align:center;color:var(--crema);cursor:pointer;
+    background:radial-gradient(ellipse 80% 55% at 50% 40%,var(--bosque-2),var(--bosque) 70%);
+    transition:opacity .6s ease,visibility .6s}
+  #bienvenida .df{width:min(34vw,150px);color:var(--crema);animation:pop .7s ease}
+  #bienvenida .bv-nombre{font-family:var(--serif);font-size:1.9rem;font-weight:700;letter-spacing:.03em;margin-top:4px}
+  #bienvenida .bv-lema{font-family:var(--serif);font-size:.8rem;letter-spacing:.28em;color:var(--miel);
+    border-top:1px solid rgba(227,192,124,.5);padding-top:10px}
+  #bienvenida.fuera{opacity:0;visibility:hidden}
+
+  /* Divisor del menú con el monograma en el centro */
+  .jardin .df{width:30px;color:var(--erizo)}
+  .jardin .hojas{font-size:1.05rem}
+  .firma{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:22px;color:var(--hoja)}
+  .firma .df{width:26px;color:var(--hoja);opacity:.8}
+  .firma .nota{margin:0}
+
+  /* Parejas: el reverso de las cartas lleva el monograma dorado */
+  .carta::after{content:"";width:46%;aspect-ratio:150/143;opacity:1;background:var(--miel);
+    -webkit-mask:var(--df) center/contain no-repeat;mask:var(--df) center/contain no-repeat}
+  .carta::before{content:"";position:absolute;inset:6px;border-radius:13px;
+    border:1px solid rgba(227,192,124,.35);pointer-events:none}
+  .carta.volteada::before,.carta.pareja::before{content:none}
+  .tablero.densa .carta::after{font-size:inherit;width:50%}
+  .tablero.densa .carta::before{inset:4px;border-radius:10px}
+
+  /* Mi plato: vajilla de la casa, con el monograma en el borde */
+  #plato::before,#platoModelo::before{content:"";position:absolute;left:50%;bottom:5.5%;
+    width:8%;aspect-ratio:150/143;transform:translateX(-50%);
+    background:var(--erizo);opacity:.55;pointer-events:none;
+    -webkit-mask:var(--df) center/contain no-repeat;mask:var(--df) center/contain no-repeat}
+
+  /* Navidad: placa de la casa al pie del árbol */
+  .placa{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:1;
+    width:15%;aspect-ratio:1.15;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--bosque-2),var(--bosque));
+    border:2px solid var(--miel);box-shadow:0 4px 6px rgba(43,29,18,.3)}
+  .placa .df{width:58%;color:var(--miel)}
+
+  /* Celebración con el sello de De Floriana */
+  .medalla{width:74px;height:74px;margin:-62px auto 8px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(160deg,var(--bosque-2),var(--bosque));
+    border:3px solid var(--miel);box-shadow:0 6px 14px rgba(43,29,18,.3),inset 0 0 0 4px rgba(227,192,124,.18)}
+  .medalla .df{width:42px;color:var(--crema)}
+  .tarjeta-fin{margin-top:40px}
+  .tarjeta-fin .pie-casa{margin:16px 0 0;font-family:var(--serif);font-size:.74rem;letter-spacing:.3em;
+    color:var(--hoja);text-transform:uppercase}
+
+  /* Celebración */
+  #celebracion{
+    position:fixed;inset:0;display:none;place-items:center;z-index:20;
+    background:rgba(32,23,15,.55);padding:20px;
+    padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  #celebracion.visible{display:grid}
+  .tarjeta-fin{
+    background:var(--tarjeta);border:3px solid var(--borde);border-radius:28px;
+    padding:28px 24px;text-align:center;max-width:380px;width:100%;
+    box-shadow:0 16px 40px rgba(74,50,32,.35);animation:pop .35s ease;position:relative;z-index:2}
+  .tarjeta-fin .trofeo{font-size:2.6rem;line-height:1}
+  .tarjeta-fin h2{font-family:var(--serif);margin:.25em 0 .1em;font-size:2rem;color:var(--madera-osc)}
+  .tarjeta-fin p{margin:0 0 18px;font-size:1.1rem;color:var(--suave)}
+  .tarjeta-fin .acciones{margin-top:0}
+  .confeti{position:fixed;top:-40px;z-index:21;pointer-events:none;line-height:1;
+    animation:caer linear forwards}
+  @keyframes caer{to{transform:translateY(110dvh) rotate(340deg)}}
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){
+    #bienvenida{display:none}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .confeti{display:none}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-globo" viewBox="0 0 100 100"><path d="M50 4C25 4 12 24 14 43c2 16 18 26 26 35h20c8-9 24-19 26-35C88 24 75 4 50 4Z"/><path d="M40 78l3 8M60 78l-3 8" stroke="currentColor" stroke-width="2.5"/><rect x="40" y="86" width="20" height="11" rx="2"/></symbol>
+  <symbol id="s-helado" viewBox="0 0 100 100"><path d="M33 47h34L50 97Z"/><circle cx="39" cy="40" r="15"/><circle cx="61" cy="40" r="15"/><circle cx="50" cy="26" r="15"/><circle cx="52" cy="8" r="5"/></symbol>
+  <symbol id="s-cometa" viewBox="0 0 100 100"><path d="M50 3l28 35-28 35-28-35Z"/><path d="M50 73c-10 6 10 10 0 16s8 8 2 10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M42 80l8 3-8 4ZM58 89l-8 3 8 4Z"/></symbol>
+  <symbol id="s-mariposa" viewBox="0 0 100 100"><ellipse cx="31" cy="36" rx="19" ry="23" transform="rotate(-22 31 36)"/><ellipse cx="69" cy="36" rx="19" ry="23" transform="rotate(22 69 36)"/><ellipse cx="35" cy="67" rx="13" ry="16" transform="rotate(20 35 67)"/><ellipse cx="65" cy="67" rx="13" ry="16" transform="rotate(-20 65 67)"/><rect x="47" y="26" width="6" height="56" rx="3"/><path d="M48 27c-4-10-10-16-16-18M52 27c4-10 10-16 16-18" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="s-conejo" viewBox="0 0 100 100"><ellipse cx="57" cy="72" rx="30" ry="22"/><circle cx="31" cy="55" r="16"/><ellipse cx="24" cy="26" rx="6" ry="20" transform="rotate(-12 24 26)"/><ellipse cx="37" cy="25" rx="6" ry="20" transform="rotate(10 37 25)"/><circle cx="88" cy="66" r="7"/></symbol>
+  <symbol id="s-avion" viewBox="0 0 100 100"><path d="M4 50L96 12 66 88 50 62Z"/><path d="M50 62L96 12 42 76Z" opacity=".7"/></symbol>
+  <symbol id="s-estrella" viewBox="0 0 100 100"><path d="M50 5l13 28 30 3-23 20 7 30-27-16-27 16 7-30L7 36l30-3Z"/></symbol>
+  <symbol id="s-osito" viewBox="0 0 100 100"><circle cx="24" cy="24" r="14"/><circle cx="76" cy="24" r="14"/><circle cx="50" cy="54" r="36"/></symbol>
+  <symbol id="s-caracol" viewBox="0 0 100 100"><path d="M8 84c0-8 8-10 20-10h56c8 0 10 4 6 8-3 3-8 4-14 4H14c-4 0-6-1-6-2Z"/><circle cx="56" cy="52" r="28"/><path d="M80 74c2-8 6-14 10-20M84 76c4-6 8-10 12-14" stroke="currentColor" stroke-width="2.5" fill="none"/></symbol>
+  <symbol id="s-nube" viewBox="0 0 100 100"><circle cx="30" cy="60" r="18"/><circle cx="52" cy="48" r="24"/><circle cx="74" cy="60" r="17"/><rect x="18" y="58" width="68" height="20" rx="10"/></symbol>
+</svg>
+<div id="fondo-logos" aria-hidden="true"></div>
+<div id="bienvenida" aria-hidden="true">
+  <div class="bv-siluetas">
+  <svg class="sil" style="left:-8%;top:5%;width:180px;--r:-8deg"><use href="#s-globo"/></svg>
+  <svg class="sil" style="right:-7%;top:17%;width:150px;--r:14deg"><use href="#s-cometa"/></svg>
+  <svg class="sil" style="left:1%;top:40%;width:115px;--r:-14deg"><use href="#s-mariposa"/></svg>
+  <svg class="sil" style="right:-3%;top:44%;width:140px;--r:6deg"><use href="#s-helado"/></svg>
+  <svg class="sil" style="left:-5%;top:63%;width:160px;--r:0deg"><use href="#s-conejo"/></svg>
+  <svg class="sil" style="left:-6%;top:84%;width:150px;--r:-6deg"><use href="#s-osito"/></svg>
+  <svg class="sil" style="right:2%;top:85%;width:140px;--r:4deg"><use href="#s-caracol"/></svg>
+  <svg class="sil" style="left:46%;top:2%;width:110px;--r:-12deg"><use href="#s-avion"/></svg>
+  <svg class="sil" style="left:30%;top:22%;width:58px;--r:-10deg"><use href="#s-estrella"/></svg>
+  <svg class="sil" style="right:32%;top:31%;width:46px;--r:12deg"><use href="#s-estrella"/></svg>
+  <svg class="sil" style="right:-9%;top:64%;width:180px;--r:0deg"><use href="#s-nube"/></svg>
+  </div>
+  <span class="df"></span>
+  <span class="bv-nombre">De Floriana</span>
+  <span class="bv-lema">EL RINCÓN DE LOS PEQUES</span>
+</div>
+<div class="wrap">
+  <header>
+    <div class="logo"><img class="logo-floriana" src="data:image/png;base64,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" alt="De Floriana">
+      <span><span class="nombre">De Floriana</span><small>EL RINCÓN DE LOS PEQUES</small></span></div>
+  </header>
+
+  <!-- ===== Menú ===== -->
+  <main id="pantalla-menu" class="pantalla activa">
+    <h1>Hola 👋<br>¿A qué jugamos?</h1>
+    <p class="sub">🌿 En el jardín de De Floriana, mientras llega la comida.<br>Toca un juego para empezar</p>
+    <nav class="menu" aria-label="Juegos">
+      <button class="juego especial" id="juegoNavidad" data-ir="navidad">
+        <span class="icono" aria-hidden="true">🎄</span>
+        <span><span class="insignia">Especial Navidad</span><b>El árbol del jardín</b><span>Las lucecitas se encienden… ¡repítelas en orden!</span></span>
+        <span class="flecha" aria-hidden="true">›</span>
+      </button>
+      <button class="juego" data-ir="memoria">
+        <span class="icono" aria-hidden="true">🃏</span>
+        <span><b>Parejas</b><span>Del huerto a la mesa: encuentra las dos iguales</span></span>
+        <span class="flecha" aria-hidden="true">›</span>
+      </button>
+      <button class="juego" data-ir="encuentra">
+        <span class="icono" aria-hidden="true">🔍</span>
+        <span><b>Encuentra</b><span>En la cocina vista: toca el alimento que te pido</span></span>
+        <span class="flecha" aria-hidden="true">›</span>
+      </button>
+      <button class="juego" data-ir="plato">
+        <span class="icono" aria-hidden="true">🍽️</span>
+        <span><b>Mi plato</b><span>Copia el plato del cocinero, nivel a nivel</span></span>
+        <span class="flecha" aria-hidden="true">›</span>
+      </button>
+    </nav>
+    <div class="jardin" aria-hidden="true"><span class="hojas">🍃</span><span class="df"></span><span class="hojas">🍃</span></div>
+    <div class="firma"><p class="nota">Juegos tranquilos, sin anuncios y sin sonido.<br>Con cariño, de la cocina de De Floriana.</p></div>
+  </main>
+
+  <!-- ===== Memoria ===== -->
+  <section id="pantalla-memoria" class="pantalla" aria-label="Juego de parejas">
+    <div class="barra">
+      <button class="volver" data-ir="menu">‹ Menú</button>
+      <span class="nivel" id="memNivel">Nivel 1</span>
+    </div>
+    <p class="consigna">Busca las parejas 🍓🍓</p>
+    <div class="progreso" id="memProgreso" aria-hidden="true"></div>
+    <div class="tablero c3" id="tablero"></div>
+    <div class="acciones">
+      <button class="btn" id="memReiniciar">🔄 Otra vez</button>
+    </div>
+  </section>
+
+  <!-- ===== Encuentra ===== -->
+  <section id="pantalla-encuentra" class="pantalla" aria-label="Juego de encontrar">
+    <div class="barra">
+      <button class="volver" data-ir="menu">‹ Menú</button>
+      <span class="nivel" id="encNivel">Nivel 1</span>
+    </div>
+    <p class="consigna" id="encConsigna"></p>
+    <div class="progreso" id="encProgreso" aria-hidden="true"></div>
+    <div class="opciones c2" id="opciones"></div>
+    <p class="mensaje" id="encMensaje"></p>
+  </section>
+
+  <!-- ===== Plato ===== -->
+  <section id="pantalla-plato" class="pantalla" aria-label="Copia el plato del cocinero">
+    <div class="barra">
+      <button class="volver" data-ir="menu">‹ Menú</button>
+      <div class="plato-acciones">
+        <button class="btn mini" id="platoPista" aria-label="Pista" title="Pista">💡</button>
+        <button class="btn mini" id="platoNuevo" aria-label="Otro plato" title="Otro plato">🔄</button>
+        <button class="btn mini" id="platoSorpresa" aria-label="Sorpréndeme" title="Sorpréndeme" hidden>✨</button>
+        <button class="btn mini" id="platoBorrar" aria-label="Borrar" title="Borrar" hidden>🧽</button>
+        <button class="btn mini principal" id="platoListo" aria-label="¡Listo!" title="¡Listo!" hidden>😋</button>
+        <button class="btn mini" id="platoModo" aria-label="Modo libre" title="Modo libre">🎨</button>
+      </div>
+      <span class="nivel" id="platoNivel">Nivel 1</span>
+    </div>
+    <p class="consigna" id="platoConsigna">Haz tu plato igual que el modelo 🍽️</p>
+    <div class="progreso" id="platoProgreso" aria-hidden="true"></div>
+    <div class="mision" id="platoMision">
+      <div class="modelo-zona">
+        <div class="rotulo">El modelo</div>
+        <div id="platoModelo" aria-label="Plato modelo que tienes que copiar"></div>
+      </div>
+      <div class="mision-info">
+        <p class="falta">Te falta poner:</p>
+        <div class="fichas" id="platoFichas"></div>
+      </div>
+    </div>
+    <div class="plato-zona">
+      <div id="plato" role="button" tabindex="0" aria-label="Tu plato. Elige un alimento y toca donde va">
+        <span class="vacio" id="platoVacio">Tu plato está vacío.<br>¡A cocinar!</span>
+      </div>
+    </div>
+    <p class="plato-mensaje" id="platoMensaje"></p>
+    <div class="paleta" id="paleta" aria-label="Alimentos y salsas"></div>
+  </section>
+
+
+  <!-- ===== Especial Navidad: El árbol del jardín ===== -->
+  <section id="pantalla-navidad" class="pantalla" aria-label="Juego especial de Navidad: el árbol del jardín">
+    <div class="barra">
+      <button class="volver" data-ir="menu">‹ Menú</button>
+      <span class="nivel" id="navNivel">Nivel 1</span>
+    </div>
+    <p class="consigna" id="navConsigna">Mira las lucecitas del árbol 🎄</p>
+    <div class="progreso" id="navProgreso" aria-hidden="true"></div>
+    <div class="arbol-zona">
+      <div id="arbol" aria-label="Árbol de Navidad del jardín con adornos que se encienden">
+        <div class="suelo" aria-hidden="true"></div>
+        <div class="copa c3" aria-hidden="true"></div>
+        <div class="copa c2" aria-hidden="true"></div>
+        <div class="copa c1" aria-hidden="true"></div>
+        <div class="tronco" aria-hidden="true"></div>
+        <div class="placa" aria-hidden="true"><span class="df"></span></div>
+      </div>
+    </div>
+    <p class="nav-mensaje" id="navMensaje"></p>
+    <div class="acciones">
+      <button class="btn" id="navRepetir">👀 Ver otra vez</button>
+    </div>
+  </section>
+
+  <p class="sr" role="status" aria-live="polite" id="anuncio"></p>
+</div>
+
+<!-- ===== Celebración ===== -->
+<div id="celebracion" role="dialog" aria-modal="true" aria-labelledby="finTitulo">
+  <div class="tarjeta-fin">
+    <div class="medalla" aria-hidden="true"><span class="df"></span></div>
+    <div class="trofeo" aria-hidden="true">🌿🏆🌿</div>
+    <h2 id="finTitulo">¡Bravo!</h2>
+    <p id="finTexto">Lo has hecho genial.</p>
+    <div class="acciones">
+      <button class="btn principal" id="finPrincipal">▶ Seguir</button>
+      <button class="btn" id="finMenu">Menú</button>
+    </div>
+    <p class="pie-casa">De Floriana</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ===== ESPECIAL NAVIDAD =====
+   Juego de temporada «El árbol del jardín». Para quitarlo tras las
+   fiestas, pon ESPECIAL_NAVIDAD = false: desaparece su tarjeta del
+   menú y el resto de juegos sigue igual. Para volver a ponerlo,
+   déjalo en true. No hace falta borrar nada más. */
+const ESPECIAL_NAVIDAD = true;
+
+/* Marca: el monograma DF del logo de la cabecera se reutiliza en las
+   cartas, el plato, el árbol y la celebración (variable CSS --df). */
+(function(){
+  const img=document.querySelector(".logo-floriana");
+  if(img) document.documentElement.style.setProperty("--df",'url("'+img.src+'")');
+  /* Logos DF del fondo: grandes, rectos, en rejilla con algo de desorden */
+  const fondo=document.getElementById("fondo-logos");
+  if(fondo){
+    const W=Math.max(innerWidth,screen.width||0),H=Math.max(innerHeight,screen.height||0);
+    const paso=W<700?205:270;
+    for(let y=paso*.45;y<H+paso/2;y+=paso*.82){
+      for(let x=paso*.4+((y/paso|0)%2?paso/2:0);x<W+paso/2;x+=paso){
+        const s=document.createElement("span");s.className="df";
+        s.style.left=(x+(Math.random()-.5)*paso*.42)+"px";
+        s.style.top=(y+(Math.random()-.5)*paso*.36)+"px";
+        s.style.width=(W<700?85+Math.random()*45:110+Math.random()*60)+"px";
+        s.style.opacity=(.06+Math.random()*.04).toFixed(3);
+        fondo.appendChild(s);
+      }
+    }
+  }
+  const bv=document.getElementById("bienvenida");
+  if(!bv) return;
+  const quitar=()=>{bv.classList.add("fuera");setTimeout(()=>bv.remove(),700)};
+  bv.addEventListener("click",quitar);
+  setTimeout(quitar,1600);
+})();
+var $=function(id){return document.getElementById(id)};
+var ALIMENTOS=[
+  ["🍎","la manzana"],["🍐","la pera"],["🍓","la fresa"],["🍇","las uvas"],
+  ["🍋","el limón"],["🍊","la naranja"],["🍌","el plátano"],["🥕","la zanahoria"],
+  ["🍅","el tomate"],["🥦","el brócoli"],["🌽","el maíz"],["🧀","el queso"],
+  ["🍞","el pan"],["🥚","el huevo"],["🍄","la seta"],["🥑","el aguacate"],
+  ["🍒","las cerezas"],["🍑","el melocotón"],["🍍","la piña"],["🥝","el kiwi"],
+  ["🍉","la sandía"],["🥒","el pepino"],["🧅","la cebolla"],
+  ["🥔","la patata"],["🍠","el boniato"],["🍯","la miel"],["🥛","la leche"],
+  ["🍤","la gamba"],["🐟","el pescado"],["🍗","el pollo"],["🥩","la carne"]
+];
+/* Alimentos que se parecen: en niveles altos hacen de distracción */
+var PARECIDOS={
+  "🍎":["🍅","🍒","🍑"],"🍐":["🥑","🥝"],"🍓":["🍒","🍅"],"🍇":["🍒"],
+  "🍋":["🍌","🌽","🧀"],"🍊":["🍑","🥕"],"🍌":["🍋","🌽"],"🥕":["🍊","🍠"],
+  "🍅":["🍎","🍓"],"🥦":["🥒"],"🌽":["🍌","🍋"],"🧀":["🍋","🍞"],
+  "🍞":["🥔","🍠"],"🥚":["🥛","🧅"],"🍄":["🧅","🥔"],"🥑":["🍐","🥝","🥒"],
+  "🍒":["🍓","🍇"],"🍑":["🍊","🍎"],"🍍":["🌽","🍋"],"🥝":["🥑","🥒"],
+  "🍉":["🍓","🍅"],"🥒":["🥦","🥝"],"🧅":["🍄","🥚"],
+  "🥔":["🍞","🍠","🍄"],"🍠":["🥕","🥔"],"🍯":["🧀","🍋"],"🥛":["🥚"],
+  "🍤":["🍗"],"🐟":["🍗"],"🍗":["🍤","🥩"],"🥩":["🍗"]
+};
+function mezclar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function anunciar(t){$("anuncio").textContent=t}
+
+/* ---------- Navegación ---------- */
+function ir(nombre){
+  ["menu","memoria","encuentra","plato","navidad"].forEach(function(p){
+    $("pantalla-"+p).classList.toggle("activa",p===nombre);
+  });
+  document.body.classList.toggle("modo-plato",nombre==="plato");
+  window.scrollTo(0,0);
+  if(nombre==="memoria")iniciarMemoria(mem.nivel);
+  if(nombre==="encuentra")iniciarEncuentra(enc.nivel);
+  if(nombre==="plato")entrarPlato();
+  if(nombre==="navidad")iniciarNavidad(nav.nivel);
+}
+document.querySelectorAll("[data-ir]").forEach(function(b){
+  b.addEventListener("click",function(){ir(b.dataset.ir)});
+});
+
+/* ---------- Celebración ---------- */
+var finAccion=null;
+function celebrar(titulo,texto,boton,accion,piezasConfeti){
+  $("finTitulo").textContent=titulo;
+  $("finTexto").textContent=texto;
+  $("finPrincipal").textContent=boton;
+  finAccion=accion;
+  $("celebracion").classList.add("visible");
+  anunciar(titulo+" "+texto);
+  
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var piezas=piezasConfeti||["🍃","⭐","🌼","🍓","✨"];
+    for(var i=0;i<26;i++){
+      var s=document.createElement("span");
+      s.className="confeti";s.textContent=piezas[i%piezas.length];
+      s.style.left=(Math.random()*96)+"vw";
+      s.style.fontSize=(16+Math.random()*20)+"px";
+      s.style.animationDuration=(2.2+Math.random()*1.6)+"s";
+      s.style.animationDelay=(Math.random()*.5)+"s";
+      document.body.appendChild(s);
+      (function(el){setTimeout(function(){el.remove()},4500)})(s);
+    }
+  }
+  $("finPrincipal").focus();
+}
+$("finPrincipal").addEventListener("click",function(){
+  $("celebracion").classList.remove("visible");
+  if(finAccion)finAccion();
+});
+$("finMenu").addEventListener("click",function(){
+  $("celebracion").classList.remove("visible");ir("menu");
+});
+
+/* ---------- Juego 1: Parejas ---------- */
+var mem={nivel:1,primera:null,bloqueo:false,hechas:0,total:0};
+/* 6 niveles (3→12 parejas) y luego niveles extra sin fin con 12 */
+var MEM_PAREJAS=[null,3,4,6,8,10,12];
+function iniciarMemoria(nivel){
+  mem.nivel=nivel;mem.primera=null;mem.bloqueo=false;mem.hechas=0;
+  var parejas=MEM_PAREJAS[Math.min(nivel,6)];
+  var cfg={parejas:parejas,cols:parejas<=3?"c3":"c4"+(parejas>=8?" densa":"")};
+  mem.total=cfg.parejas;
+  $("memNivel").textContent=nivel>6?"Nivel extra "+(nivel-6):"Nivel "+nivel;
+  pintarEstrellas($("memProgreso"),0,cfg.parejas);
+  var elegidos=mezclar(ALIMENTOS).slice(0,cfg.parejas);
+  var cartas=mezclar(elegidos.concat(elegidos));
+  var tablero=$("tablero");
+  tablero.className="tablero "+cfg.cols;
+  tablero.innerHTML="";
+  cartas.forEach(function(alimento){
+    var c=document.createElement("button");
+    c.className="carta";c.dataset.emoji=alimento[0];
+    c.setAttribute("aria-label","Carta boca abajo");
+    c.addEventListener("click",function(){tocarCarta(c,alimento)});
+    tablero.appendChild(c);
+  });
+}
+function tocarCarta(c,alimento){
+  if(mem.bloqueo||c.classList.contains("volteada"))return;
+  c.classList.add("volteada");c.textContent=alimento[0];
+  c.setAttribute("aria-label",alimento[1]);
+  
+  if(!mem.primera){mem.primera=c;return}
+  var otra=mem.primera;mem.primera=null;
+  if(otra.dataset.emoji===c.dataset.emoji){
+    otra.classList.add("pareja");c.classList.add("pareja");
+    otra.disabled=true;c.disabled=true;
+    mem.hechas++;
+    pintarEstrellas($("memProgreso"),mem.hechas,mem.total);
+    anunciar("¡Pareja! "+alimento[1]);
+    
+    if(mem.hechas===mem.total){
+      setTimeout(function(){
+        var siguiente=mem.nivel+1;
+        celebrar(mem.nivel>=6?"¡Campeón/a! 🏆":"¡Bravo! 🎉",
+          mem.nivel===6?"¡Has terminado los 6 niveles! Siguen los niveles extra.":
+            "Has encontrado todas las parejas.",
+          (siguiente>6?"Nivel extra "+(siguiente-6):"Nivel "+siguiente)+" ▶",
+          function(){iniciarMemoria(siguiente)});
+      },650);
+    }
+  }else{
+    mem.bloqueo=true;
+    setTimeout(function(){
+      [otra,c].forEach(function(x){
+        x.classList.remove("volteada");x.textContent="";
+        x.setAttribute("aria-label","Carta boca abajo");
+      });
+      mem.bloqueo=false;
+    },900);
+  }
+}
+$("memReiniciar").addEventListener("click",function(){iniciarMemoria(mem.nivel)});
+function pintarEstrellas(el,hechas,total){
+  var html="";
+  for(var i=0;i<total;i++)html+='<span class="'+(i<hechas?"ok":"")+'">★</span>';
+  el.innerHTML=html;
+}
+
+/* ---------- Juego 2: Encuentra ---------- */
+var enc={nivel:1,ronda:0,total:5,objetivo:null,anterior:null,bloqueo:false};
+/* 8 niveles: más opciones, más rondas y alimentos cada vez más parecidos.
+   Después, niveles extra sin fin con la dificultad máxima. */
+var ENC_NIVELES=[null,
+  {opciones:4,rondas:5,parecidos:0},{opciones:6,rondas:5,parecidos:0},
+  {opciones:8,rondas:6,parecidos:1},{opciones:9,rondas:6,parecidos:2},
+  {opciones:12,rondas:7,parecidos:2},{opciones:12,rondas:8,parecidos:3},
+  {opciones:12,rondas:8,parecidos:4},{opciones:12,rondas:10,parecidos:5}];
+var FRASES=["¡Muy bien! 🌟","¡Eso es! 🎉","¡Genial! 😄","¡Perfecto! 👏","¡Súper! 🚀"];
+function encCfg(){return ENC_NIVELES[Math.min(enc.nivel,8)]}
+function iniciarEncuentra(nivel){
+  enc.nivel=nivel;enc.ronda=0;enc.anterior=null;enc.total=encCfg().rondas;
+  $("encNivel").textContent=nivel>8?"Nivel extra "+(nivel-8):"Nivel "+nivel;
+  nuevaRonda();
+}
+function nuevaRonda(){
+  enc.bloqueo=false;
+  pintarEstrellas($("encProgreso"),enc.ronda,enc.total);
+  $("encMensaje").textContent="";
+  var cfg=encCfg(),n=cfg.opciones;
+  var pool=mezclar(ALIMENTOS.filter(function(a){return a[0]!==enc.anterior}));
+  enc.objetivo=pool[0];enc.anterior=pool[0][0];
+  var usados={},elegidos=[enc.objetivo];usados[enc.objetivo[0]]=true;
+  var parecidos=mezclar((PARECIDOS[enc.objetivo[0]]||[]).map(function(e){
+    return ALIMENTOS.filter(function(a){return a[0]===e})[0];
+  }).filter(Boolean));
+  parecidos.slice(0,cfg.parecidos).forEach(function(a){
+    if(elegidos.length<n&&!usados[a[0]]){elegidos.push(a);usados[a[0]]=true}
+  });
+  pool.forEach(function(a){
+    if(elegidos.length<n&&!usados[a[0]]){elegidos.push(a);usados[a[0]]=true}
+  });
+  var opciones=mezclar(elegidos);
+  $("encConsigna").innerHTML='Toca <span class="grande">'+enc.objetivo[0]+"</span><br>"+enc.objetivo[1];
+  anunciar("Toca "+enc.objetivo[1]);
+  var caja=$("opciones");
+  caja.className="opciones "+(n<=4?"c2":n<=9?"c3":"c4");
+  caja.innerHTML="";
+  opciones.forEach(function(alimento){
+    var b=document.createElement("button");
+    b.className="opcion";b.textContent=alimento[0];
+    b.setAttribute("aria-label",alimento[1]);
+    b.addEventListener("click",function(){tocarOpcion(b,alimento)});
+    caja.appendChild(b);
+  });
+}
+function tocarOpcion(b,alimento){
+  if(enc.bloqueo)return;
+  if(alimento[0]===enc.objetivo[0]){
+    enc.bloqueo=true;b.classList.add("bien");
+    enc.ronda++;
+    pintarEstrellas($("encProgreso"),enc.ronda,enc.total);
+    $("encMensaje").textContent=FRASES[Math.floor(Math.random()*FRASES.length)];
+    anunciar($("encMensaje").textContent);
+    
+    setTimeout(function(){
+      if(enc.ronda>=enc.total){
+        var siguiente=enc.nivel+1;
+        celebrar(enc.nivel>=8?"¡Ojo de águila! 🦅":"¡Bravo! 🎉",
+          enc.nivel===8?"¡Has terminado los 8 niveles! Siguen los niveles extra.":
+            "Has encontrado todo.",
+          (siguiente>8?"Nivel extra "+(siguiente-8):"Nivel "+siguiente)+" ▶",
+          function(){iniciarEncuentra(siguiente)});
+      }else nuevaRonda();
+    },950);
+  }else{
+    b.classList.remove("mal");void b.offsetWidth;b.classList.add("mal");
+    $("encMensaje").textContent="Casi… ¡prueba otra vez! 💪";
+    
+  }
+}
+
+/* ---------- Juego 3: Mi plato (reto de copiar el modelo) ---------- */
+var HERRAMIENTAS=[
+  {emoji:"🍓",nombre:"Fresa"},{emoji:"🍇",nombre:"Uvas"},{emoji:"🥕",nombre:"Zanahoria"},
+  {emoji:"🥦",nombre:"Brócoli"},{emoji:"🍅",nombre:"Tomate"},{emoji:"🧀",nombre:"Queso"},
+  {emoji:"🍋",nombre:"Limón"},{emoji:"🍄",nombre:"Seta"},{emoji:"🥑",nombre:"Aguacate"},
+  {emoji:"🍒",nombre:"Cerezas"},{emoji:"🌽",nombre:"Maíz"},{emoji:"🥚",nombre:"Huevo"},
+  {emoji:"🌼",nombre:"Flor"},{emoji:"🍃",nombre:"Hoja"},
+  {color:"#c0392b",nombre:"Salsa roja"},{color:"#e9a13b",nombre:"Salsa naranja"},
+  {color:"#5b7f3c",nombre:"Salsa verde"},{color:"#7d4a7e",nombre:"Salsa morada"}
+];
+function claveHerramienta(h){return h.emoji||h.color}
+var herramienta=HERRAMIENTAS[0];
+/* 8 niveles de misión (3→10 piezas, más distracciones y puntería más fina)
+   y luego niveles extra sin fin. Sin reloj ni castigos. */
+var plato={modo:"reto",nivel:1,modelo:[],hechas:0,fallos:0,empezado:false};
+var PLATO_NIVELES=[null,
+  {piezas:3,distracciones:2,tolerancia:99},{piezas:4,distracciones:3,tolerancia:42},
+  {piezas:5,distracciones:3,tolerancia:36},{piezas:6,distracciones:4,tolerancia:32},
+  {piezas:7,distracciones:4,tolerancia:28},{piezas:8,distracciones:5,tolerancia:25},
+  {piezas:9,distracciones:5,tolerancia:22},{piezas:10,distracciones:6,tolerancia:20}];
+function platoCfg(){return PLATO_NIVELES[Math.min(plato.nivel,8)]}
+/* Sitios del plato: centro y dos anillos, como un emplatado de la casa */
+var SITIOS=[[50,50],[50,26],[71,37],[71,63],[50,74],[29,63],[29,37],
+  [50,38],[63,50],[50,62],[37,50],[63,32],[63,68],[37,68],[37,32]];
+
+function montarPaleta(lista){
+  var paleta=$("paleta");paleta.innerHTML="";
+  lista.forEach(function(h){
+    var b=document.createElement("button");
+    var elegida=claveHerramienta(h)===claveHerramienta(herramienta);
+    b.className="herramienta"+(elegida?" elegida":"");
+    b.dataset.clave=claveHerramienta(h);
+    b.setAttribute("aria-label",h.nombre);
+    b.setAttribute("aria-pressed",elegida);
+    if(h.emoji)b.textContent=h.emoji;
+    else b.innerHTML='<span class="punto" style="background:'+h.color+'"></span>';
+    b.addEventListener("click",function(){
+      herramienta=h;
+      paleta.querySelectorAll(".herramienta").forEach(function(x){
+        x.classList.remove("elegida","pista");x.setAttribute("aria-pressed","false");
+      });
+      b.classList.add("elegida");b.setAttribute("aria-pressed","true");
+      if(plato.modo==="reto")mensajePlato("Ahora toca en tu plato donde va "+h.nombre.toLowerCase()+" 👇");
+    });
+    paleta.appendChild(b);
+  });
+}
+function elegirHerramienta(h){
+  herramienta=h;
+  $("paleta").querySelectorAll(".herramienta").forEach(function(x){
+    var es=x.dataset.clave===claveHerramienta(h);
+    x.classList.toggle("elegida",es);x.setAttribute("aria-pressed",es);
+  });
+}
+/* Las piezas se miden en proporción al plato (diseñadas para un plato de
+   390 px), así caben igual en un plato grande que en uno compacto. */
+var CQ=window.CSS&&CSS.supports&&CSS.supports("width","1cqw");
+function medida(px,contenedor){
+  return CQ?(px/3.9).toFixed(2)+"cqw":Math.round(px*(contenedor.clientWidth||390)/390)+"px";
+}
+function ponerEn(contenedor,xPct,yPct,h,escala){
+  var el=document.createElement("span");
+  if(h.emoji){
+    el.className="sello";el.textContent=h.emoji;
+    el.style.fontSize=medida((48+Math.random()*8)*(escala||1),contenedor);
+    el.style.rotate=(Math.random()*18-9)+"deg";
+  }else{
+    el.className="mancha";el.style.background=h.color;
+    var d=medida((54+Math.random()*10)*(escala||1),contenedor);
+    el.style.width=d;el.style.height=d;
+  }
+  el.style.left=xPct+"%";el.style.top=yPct+"%";
+  contenedor.appendChild(el);
+  return el;
+}
+function limpiarPlato(){
+  $("plato").querySelectorAll(".sello,.mancha,.pista-anillo").forEach(function(el){el.remove()});
+  $("platoVacio").style.display="grid";
+}
+function mensajePlato(t){$("platoMensaje").textContent=t;anunciar(t)}
+
+function entrarPlato(){
+  if(plato.modo==="libre"){mostrarLibre();return}
+  if(!plato.empezado||plato.hechas>=plato.modelo.length)nuevaMision(plato.nivel);
+}
+function nuevaMision(nivel){
+  plato.modo="reto";plato.nivel=nivel;plato.hechas=0;plato.fallos=0;plato.empezado=true;
+  var cfg=platoCfg();
+  $("platoNivel").textContent=nivel>8?"Nivel extra "+(nivel-8):"Nivel "+nivel;
+  $("platoNivel").style.display="";
+  $("platoConsigna").textContent="Haz tu plato igual que el modelo 🍽️";
+  $("platoMision").style.display="";
+  $("platoPista").hidden=false;$("platoNuevo").hidden=false;
+  $("platoSorpresa").hidden=true;$("platoBorrar").hidden=true;$("platoListo").hidden=true;
+  $("platoModo").textContent="🎨";$("platoModo").setAttribute("aria-label","Modo libre");$("platoModo").title="Modo libre";
+  limpiarPlato();
+  /* Modelo: piezas en sitios distintos; puede repetir alimento en niveles altos */
+  var sitios=mezclar(SITIOS).slice(0,cfg.piezas);
+  var distintas=Math.min(cfg.piezas,3+Math.floor((nivel-1)/2)+2);
+  var tipos=mezclar(HERRAMIENTAS).slice(0,distintas);
+  plato.modelo=sitios.map(function(sitio,i){
+    return {x:sitio[0],y:sitio[1],herramienta:tipos[i%tipos.length],hecha:false};
+  });
+  /* Modelo visible en miniatura */
+  var modelo=$("platoModelo");modelo.innerHTML="";
+  plato.modelo.forEach(function(pieza){
+    ponerEn(modelo,pieza.x,pieza.y,pieza.herramienta,1.45);
+  });
+  /* Paleta: lo que hace falta + distracciones que crecen con el nivel */
+  var necesarias=[],vistas={};
+  plato.modelo.forEach(function(pieza){
+    var c=claveHerramienta(pieza.herramienta);
+    if(!vistas[c]){vistas[c]=true;necesarias.push(pieza.herramienta)}
+  });
+  var resto=mezclar(HERRAMIENTAS.filter(function(h){return !vistas[claveHerramienta(h)]}));
+  montarPaleta(mezclar(necesarias.concat(resto.slice(0,cfg.distracciones))));
+  elegirHerramienta(necesarias[0]);
+  pintarFichas();
+  pintarEstrellas($("platoProgreso"),0,plato.modelo.length);
+  mensajePlato("Elige un alimento y ponlo como en el modelo 🌿");
+}
+function pintarFichas(){
+  var caja=$("platoFichas");caja.innerHTML="";
+  var siguienteMarcada=false;
+  plato.modelo.forEach(function(pieza){
+    var f=document.createElement("span");
+    f.className="ficha"+(pieza.hecha?" hecha":"");
+    if(!pieza.hecha&&!siguienteMarcada){f.classList.add("siguiente");siguienteMarcada=true}
+    f.setAttribute("aria-label",pieza.herramienta.nombre+(pieza.hecha?" ya puesto":" por poner"));
+    if(pieza.herramienta.emoji)f.textContent=pieza.herramienta.emoji;
+    else f.innerHTML='<span class="punto" style="background:'+pieza.herramienta.color+'"></span>';
+    caja.appendChild(f);
+  });
+}
+function siguientePieza(){
+  for(var i=0;i<plato.modelo.length;i++)if(!plato.modelo[i].hecha)return plato.modelo[i];
+  return null;
+}
+function darPista(){
+  var pieza=siguientePieza();if(!pieza)return;
+  elegirHerramienta(pieza.herramienta);
+  $("paleta").querySelectorAll(".herramienta").forEach(function(x){
+    x.classList.toggle("pista",x.dataset.clave===claveHerramienta(pieza.herramienta));
+  });
+  $("plato").querySelectorAll(".pista-anillo").forEach(function(el){el.remove()});
+  var anillo=document.createElement("span");
+  anillo.className="pista-anillo";
+  anillo.style.left=pieza.x+"%";anillo.style.top=pieza.y+"%";
+  $("plato").appendChild(anillo);
+  setTimeout(function(){anillo.remove()},2600);
+  mensajePlato("Pon "+pieza.herramienta.nombre.toLowerCase()+" en el círculo 💡");
+  
+}
+function completarPieza(pieza){
+  pieza.hecha=true;plato.hechas++;plato.fallos=0;
+  $("platoVacio").style.display="none";
+  $("plato").querySelectorAll(".pista-anillo").forEach(function(el){el.remove()});
+  ponerEn($("plato"),pieza.x,pieza.y,pieza.herramienta,1);
+  pintarFichas();
+  pintarEstrellas($("platoProgreso"),plato.hechas,plato.modelo.length);
+  
+  if(plato.hechas>=plato.modelo.length){
+    var siguiente=plato.nivel+1;
+    setTimeout(function(){
+      celebrar(plato.nivel>=8?"¡Chef de la casa! 👨‍🍳":"¡Plato perfecto! 🍽️",
+        plato.nivel===8?"¡Has terminado los 8 niveles! Siguen los niveles extra.":
+          "Tu plato es igualito que el del cocinero.",
+        (siguiente>8?"Nivel extra "+(siguiente-8):"Nivel "+siguiente)+" ▶",
+        function(){nuevaMision(siguiente)});
+    },650);
+  }else{
+    var falta=siguientePieza();
+    mensajePlato(FRASES[Math.floor(Math.random()*FRASES.length)]+
+      " Ahora busca: "+falta.herramienta.nombre.toLowerCase());
+  }
+}
+function tocarPlatoReto(x,y){
+  var cfg=platoCfg(),clave=claveHerramienta(herramienta);
+  var candidatas=plato.modelo.filter(function(p){
+    return !p.hecha&&claveHerramienta(p.herramienta)===clave;
+  });
+  if(!candidatas.length){
+    plato.fallos++;
+    mensajePlato(herramienta.nombre+" no va en este plato. Mira el modelo 👀");
+    
+    if(plato.fallos>=3)darPista();
+    return;
+  }
+  candidatas.sort(function(a,b){
+    var da=(a.x-x)*(a.x-x)+(a.y-y)*(a.y-y),db=(b.x-x)*(b.x-x)+(b.y-y)*(b.y-y);
+    return da-db;
+  });
+  var pieza=candidatas[0];
+  var dist=Math.sqrt((pieza.x-x)*(pieza.x-x)+(pieza.y-y)*(pieza.y-y));
+  if(dist<=cfg.tolerancia){completarPieza(pieza);return}
+  plato.fallos++;
+  var platoEl=$("plato");
+  platoEl.classList.remove("temblor");void platoEl.offsetWidth;platoEl.classList.add("temblor");
+  mensajePlato("¡Casi! "+herramienta.nombre+" va en otro sitio del plato 🎯");
+  
+  if(plato.fallos>=2)darPista();
+}
+function mostrarLibre(){
+  plato.modo="libre";
+  $("platoNivel").style.display="none";
+  $("platoConsigna").textContent="Decora tu plato como quieras 🎨";
+  $("platoMision").style.display="none";
+  $("platoProgreso").innerHTML="";
+  $("platoPista").hidden=true;$("platoNuevo").hidden=true;
+  $("platoSorpresa").hidden=false;$("platoBorrar").hidden=false;$("platoListo").hidden=false;
+  $("platoModo").textContent="🎯";$("platoModo").setAttribute("aria-label","Volver al reto");$("platoModo").title="Volver al reto";
+  limpiarPlato();
+  montarPaleta(HERRAMIENTAS);
+  mensajePlato("Elige algo y toca el plato 👇");
+}
+$("plato").addEventListener("click",function(e){
+  var r=this.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
+  var dx=x-50,dy=y-50,dist=Math.sqrt(dx*dx+dy*dy);
+  if(dist>44){x=50+dx/dist*44;y=50+dy/dist*44}
+  if(plato.modo==="reto"){tocarPlatoReto(x,y);return}
+  $("platoVacio").style.display="none";
+  ponerEn(this,x,y,herramienta,1);
+  var piezas=this.querySelectorAll(".sello,.mancha");
+  if(piezas.length>45)piezas[0].remove();
+  
+});
+$("plato").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  e.preventDefault();
+  if(plato.modo==="reto"){
+    var clave=claveHerramienta(herramienta);
+    var pieza=plato.modelo.filter(function(p){
+      return !p.hecha&&claveHerramienta(p.herramienta)===clave;
+    })[0];
+    if(pieza)completarPieza(pieza);
+    else{mensajePlato(herramienta.nombre+" no va en este plato. Mira el modelo 👀");darPista()}
+    return;
+  }
+  $("platoVacio").style.display="none";
+  ponerEn(this,28+Math.random()*44,28+Math.random()*44,herramienta,1);
+});
+$("platoPista").addEventListener("click",darPista);
+$("platoNuevo").addEventListener("click",function(){nuevaMision(plato.nivel)});
+$("platoModo").addEventListener("click",function(){
+  
+  if(plato.modo==="reto")mostrarLibre();
+  else nuevaMision(plato.nivel);
+});
+$("platoBorrar").addEventListener("click",function(){
+  limpiarPlato();
+});
+$("platoSorpresa").addEventListener("click",function(){
+  $("platoVacio").style.display="none";
+  for(var i=0;i<11;i++){
+    (function(i){
+      setTimeout(function(){
+        var ang=Math.random()*Math.PI*2,rad=Math.random()*36;
+        ponerEn($("plato"),50+Math.cos(ang)*rad,50+Math.sin(ang)*rad,
+          HERRAMIENTAS[Math.floor(Math.random()*14)],1);
+        
+      },i*110);
+    })(i);
+  }
+});
+$("platoListo").addEventListener("click",function(){
+  var n=$("plato").querySelectorAll(".sello,.mancha").length;
+  if(n===0){mensajePlato("Primero pon algo rico 😋");return}
+  celebrar("¡Qué rico! 😋","Tu plato ha quedado precioso.","Seguir decorando 🎨",function(){});
+});
+
+/* ---------- Juego especial Navidad: El árbol del jardín ----------
+   Las lucecitas/adornos del árbol se encienden en un orden y el niño
+   lo repite tocándolos. 8 niveles (secuencia de 3 a 10 lucecitas,
+   cada vez un poco más rápida, 3 rondas por nivel) y luego niveles
+   extra sin fin. Sin reloj ni castigos: si se equivoca, se le anima
+   y puede ver la secuencia otra vez con el botón «Ver otra vez». */
+var ADORNOS=[
+  {tipo:"estrella",nombre:"la estrella dorada",x:50,y:7,clase:"estrella"},
+  {tipo:"bola",nombre:"la bola roja",x:38,y:27,colores:["#ffb3a0","#c93b2e","#7e1d16"]},
+  {tipo:"bola",nombre:"la bola dorada",x:62,y:27,colores:["#ffe9b0","#d99a2b","#8a5a10"]},
+  {tipo:"campana",nombre:"la campana",x:50,y:40},
+  {tipo:"bola",nombre:"la bola azul",x:30,y:50,colores:["#b9dcff","#3f74b8","#1f4470"]},
+  {tipo:"lazo",nombre:"el lazo",x:70,y:50},
+  {tipo:"bola",nombre:"la bola verde",x:40,y:65,colores:["#c6e7b4","#5d8a3c","#33511d"]},
+  {tipo:"caramelo",nombre:"el caramelo",x:60,y:65},
+  {tipo:"bola",nombre:"la bola morada",x:24,y:76,colores:["#e3c2ff","#8a55b8","#4e2a72"]},
+  {tipo:"bola",nombre:"la bola naranja",x:50,y:80,colores:["#ffd2a1","#e07b2a","#8f4710"]},
+  {tipo:"copo",nombre:"el copo de nieve",x:76,y:76}
+];
+/* Cada adorno es un SVG dibujado a medida (sin emoticonos): degradado
+   con volumen, brillo especular, borde dorado fino y sombra suave. */
+function svgAdorno(a,i){
+  var g="ad"+i, oro="#b9822f", oroClaro="#f3d896";
+  var defs=function(c1,c2,c3){
+    return '<defs><radialGradient id="'+g+'" cx="35%" cy="28%" r="80%">'
+      +'<stop offset="0%" stop-color="'+c1+'"/><stop offset="55%" stop-color="'+c2+'"/>'
+      +'<stop offset="100%" stop-color="'+c3+'"/></radialGradient>'
+      +'<linearGradient id="'+g+'o" x1="0" y1="0" x2="0" y2="1">'
+      +'<stop offset="0%" stop-color="'+oroClaro+'"/><stop offset="55%" stop-color="#d9a94e"/>'
+      +'<stop offset="100%" stop-color="'+oro+'"/></linearGradient></defs>';
+  };
+  var brillo='<ellipse cx="38" cy="34" rx="11" ry="7" fill="#fff" opacity=".75" transform="rotate(-24 38 34)"/>'
+    +'<circle cx="33" cy="29" r="3.2" fill="#fff" opacity=".95"/>';
+  var cuerda='<path d="M50 2v12" stroke="#8a6a3b" stroke-width="2.4" stroke-linecap="round"/>';
+  var cap='<rect x="42" y="12" width="16" height="10" rx="3" fill="url(#'+g+'o)" stroke="'+oro+'" stroke-width="1.4"/>'
+    +'<path d="M46 14v6M50 14v6M54 14v6" stroke="rgba(122,82,48,.55)" stroke-width="1.6" stroke-linecap="round"/>';
+  var cuerpo="";
+  if(a.tipo==="bola"){
+    cuerpo=defs(a.colores[0],a.colores[1],a.colores[2])+cuerda+cap
+      +'<circle cx="50" cy="58" r="34" fill="url(#'+g+')" stroke="'+oro+'" stroke-width="2"/>'
+      +'<path d="M17 52q33 16 66 0" fill="none" stroke="'+oroClaro+'" stroke-width="3" opacity=".85"/>'
+      +'<path d="M20 68q30 14 60 0" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.4"/>'
+      +'<circle cx="34" cy="60" r="3" fill="'+oroClaro+'"/><circle cx="50" cy="65" r="3" fill="'+oroClaro+'"/>'
+      +'<circle cx="66" cy="60" r="3" fill="'+oroClaro+'"/>'+brillo;
+  }else if(a.tipo==="estrella"){
+    cuerpo=defs("#fff3c4","#eec25e","#b9822f")
+      +'<path d="M50 4l11.8 30.6L94 37l-25 20.8 7.6 32L50 72l-26.6 17.8L31 57.8 6 37l32.2-2.4z" '
+      +'fill="url(#'+g+')" stroke="'+oro+'" stroke-width="2.4" stroke-linejoin="round"/>'
+      +'<path d="M50 20l6.4 16.6L74 38l-13.6 11.3 4.2 17.4L50 57l-14.6 9.7 4.2-17.4L26 38l17.6-1.4z" '
+      +'fill="rgba(255,248,220,.55)"/>'
+      +'<circle cx="50" cy="47" r="7.5" fill="#c93b2e" stroke="'+oroClaro+'" stroke-width="2.4"/>'
+      +'<circle cx="47" cy="44" r="2.4" fill="#fff" opacity=".9"/>'
+      +'<path d="M18 14l1.8 4.6L24 20l-4.2 1.4L18 26l-1.8-4.6L12 20l4.2-1.4z" fill="#ffe9b0"/>'
+      +'<path d="M84 66l1.5 3.8L89 71l-3.5 1.2L84 76l-1.5-3.8L79 71l3.5-1.2z" fill="#ffe9b0"/>';
+  }else if(a.tipo==="campana"){
+    cuerpo=defs("#ffe9b0","#d9a94e","#96660f")+cuerda
+      +'<circle cx="50" cy="15" r="6" fill="url(#'+g+'o)" stroke="'+oro+'" stroke-width="1.6"/>'
+      +'<path d="M50 20c-13 0-19 10-19 24 0 12-4 17-9 22h56c-5-5-9-10-9-22 0-14-6-24-19-24z" '
+      +'fill="url(#'+g+')" stroke="'+oro+'" stroke-width="2" stroke-linejoin="round"/>'
+      +'<path d="M24 58h52" stroke="#8a5a10" stroke-width="3" stroke-linecap="round" opacity=".65"/>'
+      +'<path d="M31 40q19 9 38 0" fill="none" stroke="#c93b2e" stroke-width="4" stroke-linecap="round"/>'
+      +'<circle cx="50" cy="76" r="8" fill="url(#'+g+')" stroke="'+oro+'" stroke-width="2"/>'
+      +'<ellipse cx="39" cy="36" rx="6" ry="11" fill="#fff" opacity=".65" transform="rotate(-14 39 36)"/>';
+  }else if(a.tipo==="lazo"){
+    cuerpo=defs("#ffb3a0","#c93b2e","#7e1d16")
+      +'<path d="M47 52l-9 34 12-7 8 10 3-32z" fill="url(#'+g+')" stroke="#7e1d16" stroke-width="2" stroke-linejoin="round"/>'
+      +'<path d="M53 52l9 34-12-7-8 10-3-32z" fill="url(#'+g+')" stroke="#7e1d16" stroke-width="2" stroke-linejoin="round"/>'
+      +'<path d="M48 44C32 24 12 22 9 36c-3 15 18 24 39 14z" fill="url(#'+g+')" stroke="#7e1d16" stroke-width="2.2" stroke-linejoin="round"/>'
+      +'<path d="M52 44c16-20 36-22 39-8 3 15-18 24-39 14z" fill="url(#'+g+')" stroke="#7e1d16" stroke-width="2.2" stroke-linejoin="round"/>'
+      +'<path d="M20 34q12-4 22 6M80 34q-12-4-22 6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>'
+      +'<rect x="41" y="38" width="18" height="20" rx="7" fill="url(#'+g+'o)" stroke="'+oro+'" stroke-width="2"/>'
+      +'<circle cx="46" cy="44" r="2.6" fill="#fff" opacity=".85"/>';
+  }else if(a.tipo==="caramelo"){
+    cuerpo=defs("#ffd9d2","#d94f3d","#8c2418")
+      +'<clipPath id="'+g+'c"><ellipse cx="50" cy="50" rx="27" ry="23"/></clipPath>'
+      +'<path d="M26 50L6 32l4 18-4 18z" fill="#f2e6d0" stroke="'+oro+'" stroke-width="2" stroke-linejoin="round"/>'
+      +'<path d="M74 50l20-18-4 18 4 18z" fill="#f2e6d0" stroke="'+oro+'" stroke-width="2" stroke-linejoin="round"/>'
+      +'<path d="M12 40l10 6M12 60l10-6M88 40l-10 6M88 60l-10-6" stroke="#c93b2e" stroke-width="3.4" stroke-linecap="round"/>'
+      +'<ellipse cx="50" cy="50" rx="27" ry="23" fill="url(#'+g+')" stroke="#8c2418" stroke-width="2.2"/>'
+      +'<g clip-path="url(#'+g+'c)"><path d="M30 26q10 24 0 48M50 24q10 26 0 52M70 26q-10 24 0 48" '
+      +'fill="none" stroke="#f8eedc" stroke-width="7" opacity=".9"/></g>'
+      +'<ellipse cx="40" cy="38" rx="10" ry="6" fill="#fff" opacity=".7" transform="rotate(-22 40 38)"/>';
+  }else{ /* copo */
+    var brazo='<path d="M50 50V12M50 26l-10-9M50 26l10-9M50 38l-8-7M50 38l8-7" '
+      +'stroke="url(#'+g+')" stroke-width="6" stroke-linecap="round" fill="none"/>'
+      +'<circle cx="50" cy="10" r="5" fill="#eaf6ff" stroke="#9cc8e8" stroke-width="1.6"/>';
+    cuerpo=defs("#ffffff","#b9dcff","#6fa8d8")
+      +'<g>'+brazo+'</g><g transform="rotate(60 50 50)">'+brazo+'</g>'
+      +'<g transform="rotate(120 50 50)">'+brazo+'</g>'
+      +'<g transform="rotate(180 50 50)">'+brazo+'</g>'
+      +'<g transform="rotate(240 50 50)">'+brazo+'</g>'
+      +'<g transform="rotate(300 50 50)">'+brazo+'</g>'
+      +'<polygon points="50,38 60,44 60,56 50,62 40,56 40,44" fill="url(#'+g+')" stroke="#9cc8e8" stroke-width="2"/>'
+      +'<circle cx="50" cy="50" r="4.5" fill="#fff"/>';
+  }
+  return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+cuerpo+'</svg>';
+}
+var NAV_NIVELES=[null,
+  {largo:3,velocidad:820},{largo:4,velocidad:790},{largo:5,velocidad:750},
+  {largo:6,velocidad:710},{largo:7,velocidad:670},{largo:8,velocidad:630},
+  {largo:9,velocidad:590},{largo:10,velocidad:550}];
+var nav={nivel:1,ronda:0,rondas:3,secuencia:[],paso:0,turno:false,fallos:0,temporizadores:[]};
+function navCfg(){return NAV_NIVELES[Math.min(nav.nivel,8)]}
+function montarArbol(){
+  var arbol=$("arbol");
+  arbol.querySelectorAll(".adorno").forEach(function(el){el.remove()});
+  ADORNOS.forEach(function(adorno,i){
+    var b=document.createElement("button");
+    b.className="adorno"+(adorno.clase?" "+adorno.clase:"");
+    b.innerHTML=svgAdorno(adorno,i);
+    b.style.left=adorno.x+"%";b.style.top=adorno.y+"%";
+    b.dataset.indice=i;
+    b.setAttribute("aria-label",adorno.nombre);
+    b.addEventListener("click",function(){tocarAdorno(i,b)});
+    arbol.appendChild(b);
+  });
+}
+function mensajeNav(t){$("navMensaje").textContent=t;anunciar(t)}
+function limpiarTemporizadoresNav(){
+  nav.temporizadores.forEach(function(t){clearTimeout(t)});
+  nav.temporizadores=[];
+}
+function encenderAdorno(i,ms){
+  var el=$("arbol").querySelector('[data-indice="'+i+'"]');
+  if(!el)return;
+  el.classList.add("brilla");
+  
+  nav.temporizadores.push(setTimeout(function(){el.classList.remove("brilla")},ms));
+}
+function mostrarSecuencia(){
+  limpiarTemporizadoresNav();
+  nav.turno=false;nav.paso=0;
+  $("navConsigna").textContent="Mira las lucecitas del árbol 🎄";
+  mensajeNav("Fíjate bien en el orden 👀");
+  var cfg=navCfg();
+  nav.secuencia.forEach(function(indice,k){
+    nav.temporizadores.push(setTimeout(function(){
+      encenderAdorno(indice,Math.round(cfg.velocidad*.68));
+    },650+k*cfg.velocidad));
+  });
+  nav.temporizadores.push(setTimeout(function(){
+    nav.turno=true;
+    $("navConsigna").textContent="¡Tu turno! Repite las lucecitas ✨";
+    mensajeNav("Toca los adornos en el mismo orden 👇");
+  },650+nav.secuencia.length*cfg.velocidad+250));
+}
+function nuevaRondaNav(){
+  var cfg=navCfg(),secuencia=[],anterior=-1;
+  for(var k=0;k<cfg.largo;k++){
+    var i;
+    do{i=Math.floor(Math.random()*ADORNOS.length)}while(i===anterior);
+    anterior=i;secuencia.push(i);
+  }
+  nav.secuencia=secuencia;nav.fallos=0;
+  pintarEstrellas($("navProgreso"),nav.ronda,nav.rondas);
+  mostrarSecuencia();
+}
+function iniciarNavidad(nivel){
+  nav.nivel=nivel;nav.ronda=0;
+  $("navNivel").textContent=nivel>8?"Nivel extra "+(nivel-8):"Nivel "+nivel;
+  montarArbol();
+  nuevaRondaNav();
+}
+function tocarAdorno(i,el){
+  if(!nav.turno){
+    encenderAdorno(i,420);
+    mensajeNav("Espera a que terminen las lucecitas 🎄");
+    return;
+  }
+  if(i===nav.secuencia[nav.paso]){
+    encenderAdorno(i,480);
+    nav.paso++;
+    if(nav.paso>=nav.secuencia.length){
+      nav.turno=false;nav.ronda++;
+      pintarEstrellas($("navProgreso"),nav.ronda,nav.rondas);
+      
+      if(nav.ronda>=nav.rondas){
+        var siguiente=nav.nivel+1;
+        nav.temporizadores.push(setTimeout(function(){
+          celebrar(nav.nivel>=8?"¡Estrella del jardín! ⭐":"¡Árbol encendido! 🎄",
+            nav.nivel===8?"¡Has terminado los 8 niveles! Siguen los niveles extra.":
+              "Has repetido todas las lucecitas. ¡Qué bonito brilla!",
+            (siguiente>8?"Nivel extra "+(siguiente-8):"Nivel "+siguiente)+" ▶",
+            function(){iniciarNavidad(siguiente)},
+            ["🎄","⭐","❄️","✨","🔔"]);
+        },700));
+      }else{
+        mensajeNav(FRASES[Math.floor(Math.random()*FRASES.length)]+" Otra ronda…");
+        nav.temporizadores.push(setTimeout(nuevaRondaNav,1300));
+      }
+    }else{
+      mensajeNav("¡Bien! Sigue… ✨");
+    }
+  }else{
+    nav.fallos++;
+    el.classList.remove("mal");void el.offsetWidth;el.classList.add("mal");
+    
+    if(nav.fallos>=2){
+      mensajeNav("Casi… mira otra vez el orden 👀");
+      nav.temporizadores.push(setTimeout(mostrarSecuencia,900));
+    }else{
+      mensajeNav("Esa no era… ¡prueba otra vez! 💪");
+    }
+  }
+}
+$("navRepetir").addEventListener("click",function(){
+  mostrarSecuencia();
+});
+/* Interruptor de temporada: sin especial, fuera su tarjeta del menú */
+if(!ESPECIAL_NAVIDAD){
+  var tarjetaNav=$("juegoNavidad");
+  if(tarjetaNav)tarjetaNav.remove();
+}
+</script>
+</body>
+</html>
