@@ -489,9 +489,11 @@
   .pie{display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 6px;padding-top:18px;
     border-top:2px solid var(--linea);text-align:center}
   .pie p{margin:0;font-size:.95rem;color:var(--castana)}
-  .restoratec{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;
-    color:var(--suave);font-size:.85rem;letter-spacing:.12em;text-decoration:none;opacity:.85}
-  .restoratec img{height:28px;width:auto;display:block}
+  .restoratec{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    min-height:44px;padding:4px 10px;color:var(--suave);text-decoration:none;opacity:.85}
+  .restoratec .rt-logo:empty{display:none}
+  .restoratec .rt-logo img{height:34px;width:auto;display:block}
+  .restoratec .rt-nombre{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}
   .restoratec:hover{opacity:1}
 
   /* Celebración */
@@ -560,8 +562,8 @@
 
   <!-- ===== Menú ===== -->
   <main id="pantalla-menu" class="pantalla activa">
-    <h1>Hola 👋<br>¿A qué jugamos?</h1>
-    <p class="sub">🌿 En el jardín de De Floriana, mientras llega la comida.<br>Toca un juego para empezar</p>
+    <h1>Hola<br>¿A qué jugamos?</h1>
+    <p class="sub">En el jardín de De Floriana, mientras llega la comida.<br>Toca un juego para empezar</p>
     <nav class="menu" aria-label="Juegos">
       <button class="juego especial" id="juegoNavidad" data-ir="navidad">
         <span class="icono" aria-hidden="true"><svg viewBox="0 0 64 64" class="ico">
@@ -620,8 +622,11 @@
     </nav>
     <footer class="pie">
       <p>Con cariño del equipo De Floriana</p>
-      <!-- Logo de Restoratec: sustituir el texto por <img src="restoratec.png" alt="Restoratec"> cuando esté el archivo -->
-      <a class="restoratec" href="https://restoratec.com" target="_blank" rel="noopener">Restoratec</a>
+      <!-- Restoratec: logotipo arriba (poner el archivo en .rt-logo) y nombre en mayúsculas debajo -->
+      <a class="restoratec" href="https://restoratec.com" target="_blank" rel="noopener" aria-label="Restoratec">
+        <span class="rt-logo" aria-hidden="true"></span>
+        <span class="rt-nombre">RESTORATEC</span>
+      </a>
     </footer>
   </main>
 
