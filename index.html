@@ -7,7 +7,7 @@
 <meta name="description" content="Minijuegos tranquilos para niños en De Floriana. Sin sonido, sin anuncios.">
 <link rel="icon" href="data:,">
 <title>De Floriana · Juego infantil</title>
-<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, iconos dibujados, plato de porcelana con bajoplato dorado y chispas doradas al acertar.">
+<meta name="claude:search" content="Minijuegos tranquilos para niños con la imagen del restaurante De Floriana: parejas de alimentos, encontrar el alimento pedido, copiar un plato y un árbol de Navidad tipo Simón dice. Fondo crema con el monograma DF, iconos dibujados, plato de porcelana con bajoplato dorado y confeti dorado al acertar.">
 <style>
   /* Tipografía del logotipo de De Floriana (la misma que la web, en ../fonts) */
   @font-face{font-family:'DejaVu Serif';src:url(fonts/DejaVuSerif.woff2) format('woff2'),url(fonts/DejaVuSerif.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
@@ -108,7 +108,7 @@
     background:linear-gradient(160deg,var(--bosque-2),var(--bosque));color:var(--miel);
     border:3px solid var(--hoja);box-shadow:var(--sombra);
     transition:transform .18s,background .18s}
-  .carta::after{content:"🌿";font-size:1.9rem;opacity:.9}
+  .carta::after{content:"";font-size:1.9rem;opacity:.9}
   .carta.volteada{background:var(--tarjeta);border-color:var(--borde)}
   .carta.volteada::after{content:none}
   .carta.pareja{background:rgba(227,192,124,.45);border-color:var(--erizo);animation:pop .35s ease}
@@ -575,6 +575,26 @@
   .ficha.siguiente{box-shadow:0 0 0 3px var(--miel),0 0 0 4.5px var(--erizo),0 2px 4px rgba(43,29,18,.2)}
   .ficha.hecha{opacity:.4}
 
+  /* ===== Sin emoticonos decorativos: iconos dibujados y confeti propio ===== */
+  .ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+    vertical-align:-.25em;display:inline-block}
+  .btn.mini .ic{width:22px;height:22px;color:var(--castana)}
+  .btn.mini.principal .ic{color:#fff}
+  .btn .ic{color:var(--castana)}
+  .tarjeta-fin .trofeo{animation:none}
+  .tarjeta-fin .laurel{width:150px;height:50px;display:block;margin:0 auto -4px}
+  .confeti{width:.5em;height:.5em;background:var(--c);border-radius:50%}
+  .confeti.tira{width:.35em;height:.9em;border-radius:2px}
+  .confeti.rombo{width:.55em;height:.55em;border-radius:2px;transform:rotate(45deg)}
+  .confeti.estrella{width:auto;height:auto;background:none;color:var(--c);line-height:1;text-shadow:0 0 6px rgba(227,192,124,.6)}
+  /* Menú sin efecto de onda: sin brillo que pasa ni iconos que se mueven */
+  .juego.especial::after{content:none;animation:none}
+  .juego .icono{animation:none}
+  /* Logo de Restoratec como al principio, con un tono oscuro detrás casi imperceptible */
+  .restoratec .rt-logo{display:grid;place-items:center;padding:4px 8px;
+    background:radial-gradient(closest-side,rgba(32,23,15,.14),rgba(32,23,15,.06) 60%,transparent)}
+
+
   /* Celebración */
   #celebracion{
     position:fixed;inset:0;display:none;place-items:center;z-index:20;
@@ -715,11 +735,11 @@
       <button class="volver" data-ir="menu">‹ Menú</button>
       <span class="nivel" id="memNivel">Nivel 1</span>
     </div>
-    <p class="consigna">Busca las parejas 🍓🍓</p>
+    <p class="consigna">Busca las parejas</p>
     <div class="progreso" id="memProgreso" aria-hidden="true"></div>
     <div class="tablero c3" id="tablero"></div>
     <div class="acciones">
-      <button class="btn" id="memReiniciar">🔄 Otra vez</button>
+      <button class="btn" id="memReiniciar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg> Otra vez</button>
     </div>
   </section>
 
@@ -740,16 +760,16 @@
     <div class="barra">
       <button class="volver" data-ir="menu">‹ Menú</button>
       <div class="plato-acciones">
-        <button class="btn mini" id="platoPista" aria-label="Pista" title="Pista">💡</button>
-        <button class="btn mini" id="platoNuevo" aria-label="Otro plato" title="Otro plato">🔄</button>
-        <button class="btn mini" id="platoSorpresa" aria-label="Sorpréndeme" title="Sorpréndeme" hidden>✨</button>
-        <button class="btn mini" id="platoBorrar" aria-label="Borrar" title="Borrar" hidden>🧽</button>
-        <button class="btn mini principal" id="platoListo" aria-label="¡Listo!" title="¡Listo!" hidden>😋</button>
-        <button class="btn mini" id="platoModo" aria-label="Modo libre" title="Modo libre">🎨</button>
+        <button class="btn mini" id="platoPista" aria-label="Pista" title="Pista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></button>
+        <button class="btn mini" id="platoNuevo" aria-label="Otro plato" title="Otro plato"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button>
+        <button class="btn mini" id="platoSorpresa" aria-label="Sorpréndeme" title="Sorpréndeme" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg></button>
+        <button class="btn mini" id="platoBorrar" aria-label="Borrar" title="Borrar" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l5 5-9.5 9.5H7L3 14.5Z M10 8l6 6M7 18.5h14"/></svg></button>
+        <button class="btn mini principal" id="platoListo" aria-label="¡Listo!" title="¡Listo!" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        <button class="btn mini" id="platoModo" aria-label="Modo libre" title="Modo libre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L11 18l-5-5ZM6 13c-2 0-3 1.5-3 3.5 0 1.5-.5 2.5-1 3 3 .5 6-.5 6.5-3.5"/></svg></button>
       </div>
       <span class="nivel" id="platoNivel">Nivel 1</span>
     </div>
-    <p class="consigna" id="platoConsigna">Haz tu plato igual que el modelo 🍽️</p>
+    <p class="consigna" id="platoConsigna">Haz tu plato igual que el modelo</p>
     <div class="progreso" id="platoProgreso" aria-hidden="true"></div>
     <div class="mision" id="platoMision">
       <div class="modelo-zona">
@@ -777,7 +797,7 @@
       <button class="volver" data-ir="menu">‹ Menú</button>
       <span class="nivel" id="navNivel">Nivel 1</span>
     </div>
-    <p class="consigna" id="navConsigna">Mira las lucecitas del árbol 🎄</p>
+    <p class="consigna" id="navConsigna">Mira las lucecitas del árbol</p>
     <div class="progreso" id="navProgreso" aria-hidden="true"></div>
     <div class="arbol-zona">
       <div id="arbol" aria-label="Árbol de Navidad del jardín con adornos que se encienden">
@@ -791,7 +811,7 @@
     </div>
     <p class="nav-mensaje" id="navMensaje"></p>
     <div class="acciones">
-      <button class="btn" id="navRepetir">👀 Ver otra vez</button>
+      <button class="btn" id="navRepetir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Ver otra vez</button>
     </div>
   </section>
 
@@ -802,7 +822,16 @@
 <div id="celebracion" role="dialog" aria-modal="true" aria-labelledby="finTitulo">
   <div class="tarjeta-fin">
     <div class="medalla" aria-hidden="true"><span class="df"></span></div>
-    <div class="trofeo" aria-hidden="true">🌿🏆🌿</div>
+    <div class="trofeo" aria-hidden="true"><svg class="laurel" viewBox="0 0 120 40" aria-hidden="true"><g fill="var(--erizo)">
+      <path d="M58 34C40 34 24 26 16 10" fill="none" stroke="var(--erizo)" stroke-width="1.6"/>
+      <path d="M62 34c18 0 34-8 42-24" fill="none" stroke="var(--erizo)" stroke-width="1.6"/>
+      <ellipse cx="46" cy="31" rx="6" ry="2.6" transform="rotate(-12 46 31)"/><ellipse cx="36" cy="27" rx="6" ry="2.6" transform="rotate(-24 36 27)"/>
+      <ellipse cx="27" cy="21" rx="6" ry="2.6" transform="rotate(-38 27 21)"/><ellipse cx="20" cy="14" rx="5.5" ry="2.4" transform="rotate(-52 20 14)"/>
+      <ellipse cx="44" cy="24" rx="5" ry="2.2" transform="rotate(32 44 24)" fill="var(--miel)"/><ellipse cx="33" cy="18" rx="5" ry="2.2" transform="rotate(20 33 18)" fill="var(--miel)"/>
+      <ellipse cx="74" cy="31" rx="6" ry="2.6" transform="rotate(12 74 31)"/><ellipse cx="84" cy="27" rx="6" ry="2.6" transform="rotate(24 84 27)"/>
+      <ellipse cx="93" cy="21" rx="6" ry="2.6" transform="rotate(38 93 21)"/><ellipse cx="100" cy="14" rx="5.5" ry="2.4" transform="rotate(52 100 14)"/>
+      <ellipse cx="76" cy="24" rx="5" ry="2.2" transform="rotate(-32 76 24)" fill="var(--miel)"/><ellipse cx="87" cy="18" rx="5" ry="2.2" transform="rotate(-20 87 18)" fill="var(--miel)"/>
+      <path d="M60 6l2.4 5 5.4.6-4 3.7 1.1 5.4L60 18l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6Z" fill="var(--miel)" stroke="var(--erizo)" stroke-width=".8"/></g></svg></div>
     <h2 id="finTitulo">¡Bravo!</h2>
     <p id="finTexto">Lo has hecho genial.</p>
     <div class="acciones">
@@ -936,12 +965,14 @@ function celebrar(titulo,texto,boton,accion,piezasConfeti){
   anunciar(titulo+" "+texto);
   
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    var piezas=piezasConfeti||["🍃","⭐","🌼","🍓","✨"];
-    for(var i=0;i<26;i++){
-      var s=document.createElement("span");
-      s.className="confeti";s.textContent=piezas[i%piezas.length];
+    var formas=["tira","tira","punto","estrella","tira","rombo"],tonos=["var(--miel)","var(--erizo)","var(--crema)","var(--castana)"];
+    for(var i=0;i<34;i++){
+      var s=document.createElement("span"),f=formas[i%formas.length];
+      s.className="confeti "+f;
+      if(f==="estrella")s.textContent="★";
+      s.style.setProperty("--c",tonos[i%tonos.length]);
       s.style.left=(Math.random()*96)+"vw";
-      s.style.fontSize=(16+Math.random()*20)+"px";
+      s.style.fontSize=(14+Math.random()*12)+"px";
       s.style.animationDuration=(2.2+Math.random()*1.6)+"s";
       s.style.animationDelay=(Math.random()*.5)+"s";
       document.body.appendChild(s);
@@ -1001,7 +1032,7 @@ function tocarCarta(c,alimento){
     if(mem.hechas===mem.total){
       setTimeout(function(){
         var siguiente=mem.nivel+1;
-        celebrar(mem.nivel>=6?"¡Campeón/a! 🏆":"¡Bravo! 🎉",
+        celebrar(mem.nivel>=6?"¡Campeón/a!":"¡Bravo!",
           mem.nivel===6?"¡Has terminado los 6 niveles! Siguen los niveles extra.":
             "Has encontrado todas las parejas.",
           (siguiente>6?"Nivel extra "+(siguiente-6):"Nivel "+siguiente)+" ▶",
@@ -1036,7 +1067,8 @@ var ENC_NIVELES=[null,
   {opciones:8,rondas:6,parecidos:1},{opciones:9,rondas:6,parecidos:2},
   {opciones:12,rondas:7,parecidos:2},{opciones:12,rondas:8,parecidos:3},
   {opciones:12,rondas:8,parecidos:4},{opciones:12,rondas:10,parecidos:5}];
-var FRASES=["¡Muy bien! 🌟","¡Eso es! 🎉","¡Genial! 😄","¡Perfecto! 👏","¡Súper! 🚀"];
+var ICONO_PINCEL='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L11 18l-5-5ZM6 13c-2 0-3 1.5-3 3.5 0 1.5-.5 2.5-1 3 3 .5 6-.5 6.5-3.5"/></svg>',ICONO_DIANA='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
+var FRASES=["¡Muy bien!","¡Eso es!","¡Genial!","¡Perfecto!","¡Súper!"];
 function encCfg(){return ENC_NIVELES[Math.min(enc.nivel,8)]}
 function iniciarEncuentra(nivel){
   enc.nivel=nivel;enc.ronda=0;enc.anterior=null;enc.total=encCfg().rondas;
@@ -1087,7 +1119,7 @@ function tocarOpcion(b,alimento){
     setTimeout(function(){
       if(enc.ronda>=enc.total){
         var siguiente=enc.nivel+1;
-        celebrar(enc.nivel>=8?"¡Ojo de águila! 🦅":"¡Bravo! 🎉",
+        celebrar(enc.nivel>=8?"¡Ojo de águila!":"¡Bravo!",
           enc.nivel===8?"¡Has terminado los 8 niveles! Siguen los niveles extra.":
             "Has encontrado todo.",
           (siguiente>8?"Nivel extra "+(siguiente-8):"Nivel "+siguiente)+" ▶",
@@ -1096,7 +1128,7 @@ function tocarOpcion(b,alimento){
     },950);
   }else{
     b.classList.remove("mal");void b.offsetWidth;b.classList.add("mal");
-    $("encMensaje").textContent="Casi… ¡prueba otra vez! 💪";
+    $("encMensaje").textContent="Casi… ¡prueba otra vez!";
     
   }
 }
@@ -1143,7 +1175,7 @@ function montarPaleta(lista){
         x.classList.remove("elegida","pista");x.setAttribute("aria-pressed","false");
       });
       b.classList.add("elegida");b.setAttribute("aria-pressed","true");
-      if(plato.modo==="reto")mensajePlato("Ahora toca en tu plato donde va "+h.nombre.toLowerCase()+" 👇");
+      if(plato.modo==="reto")mensajePlato("Ahora toca en tu plato donde va "+h.nombre.toLowerCase()+"");
     });
     paleta.appendChild(b);
   });
@@ -1191,11 +1223,11 @@ function nuevaMision(nivel){
   var cfg=platoCfg();
   $("platoNivel").textContent=nivel>8?"Nivel extra "+(nivel-8):"Nivel "+nivel;
   $("platoNivel").style.display="";
-  $("platoConsigna").textContent="Haz tu plato igual que el modelo 🍽️";
+  $("platoConsigna").textContent="Haz tu plato igual que el modelo";
   $("platoMision").style.display="";
   $("platoPista").hidden=false;$("platoNuevo").hidden=false;
   $("platoSorpresa").hidden=true;$("platoBorrar").hidden=true;$("platoListo").hidden=true;
-  $("platoModo").textContent="🎨";$("platoModo").setAttribute("aria-label","Modo libre");$("platoModo").title="Modo libre";
+  $("platoModo").innerHTML=ICONO_PINCEL;$("platoModo").setAttribute("aria-label","Modo libre");$("platoModo").title="Modo libre";
   limpiarPlato();
   /* Modelo: piezas en sitios distintos; puede repetir alimento en niveles altos */
   var sitios=mezclar(SITIOS).slice(0,cfg.piezas);
@@ -1220,7 +1252,7 @@ function nuevaMision(nivel){
   elegirHerramienta(necesarias[0]);
   pintarFichas();
   pintarEstrellas($("platoProgreso"),0,plato.modelo.length);
-  mensajePlato("Elige un alimento y ponlo como en el modelo 🌿");
+  mensajePlato("Elige un alimento y ponlo como en el modelo");
 }
 function pintarFichas(){
   var caja=$("platoFichas");caja.innerHTML="";
@@ -1251,7 +1283,7 @@ function darPista(){
   anillo.style.left=pieza.x+"%";anillo.style.top=pieza.y+"%";
   $("plato").appendChild(anillo);
   setTimeout(function(){anillo.remove()},2600);
-  mensajePlato("Pon "+pieza.herramienta.nombre.toLowerCase()+" en el círculo 💡");
+  mensajePlato("Pon "+pieza.herramienta.nombre.toLowerCase()+" en el círculo");
   
 }
 function completarPieza(pieza){
@@ -1265,7 +1297,7 @@ function completarPieza(pieza){
   if(plato.hechas>=plato.modelo.length){
     var siguiente=plato.nivel+1;
     setTimeout(function(){
-      celebrar(plato.nivel>=8?"¡Chef de la casa! 👨‍🍳":"¡Plato perfecto! 🍽️",
+      celebrar(plato.nivel>=8?"¡Chef de la casa!":"¡Plato perfecto!",
         plato.nivel===8?"¡Has terminado los 8 niveles! Siguen los niveles extra.":
           "Tu plato es igualito que el del cocinero.",
         (siguiente>8?"Nivel extra "+(siguiente-8):"Nivel "+siguiente)+" ▶",
@@ -1284,7 +1316,7 @@ function tocarPlatoReto(x,y){
   });
   if(!candidatas.length){
     plato.fallos++;
-    mensajePlato(herramienta.nombre+" no va en este plato. Mira el modelo 👀");
+    mensajePlato(herramienta.nombre+" no va en este plato. Mira el modelo");
     
     if(plato.fallos>=3)darPista();
     return;
@@ -1299,22 +1331,22 @@ function tocarPlatoReto(x,y){
   plato.fallos++;
   var platoEl=$("plato");
   platoEl.classList.remove("temblor");void platoEl.offsetWidth;platoEl.classList.add("temblor");
-  mensajePlato("¡Casi! "+herramienta.nombre+" va en otro sitio del plato 🎯");
+  mensajePlato("¡Casi! "+herramienta.nombre+" va en otro sitio del plato");
   
   if(plato.fallos>=2)darPista();
 }
 function mostrarLibre(){
   plato.modo="libre";
   $("platoNivel").style.display="none";
-  $("platoConsigna").textContent="Decora tu plato como quieras 🎨";
+  $("platoConsigna").textContent="Decora tu plato como quieras";
   $("platoMision").style.display="none";
   $("platoProgreso").innerHTML="";
   $("platoPista").hidden=true;$("platoNuevo").hidden=true;
   $("platoSorpresa").hidden=false;$("platoBorrar").hidden=false;$("platoListo").hidden=false;
-  $("platoModo").textContent="🎯";$("platoModo").setAttribute("aria-label","Volver al reto");$("platoModo").title="Volver al reto";
+  $("platoModo").innerHTML=ICONO_DIANA;$("platoModo").setAttribute("aria-label","Volver al reto");$("platoModo").title="Volver al reto";
   limpiarPlato();
   montarPaleta(HERRAMIENTAS);
-  mensajePlato("Elige algo y toca el plato 👇");
+  mensajePlato("Elige algo y toca el plato");
 }
 $("plato").addEventListener("click",function(e){
   var r=this.getBoundingClientRect();
@@ -1337,7 +1369,7 @@ $("plato").addEventListener("keydown",function(e){
       return !p.hecha&&claveHerramienta(p.herramienta)===clave;
     })[0];
     if(pieza)completarPieza(pieza);
-    else{mensajePlato(herramienta.nombre+" no va en este plato. Mira el modelo 👀");darPista()}
+    else{mensajePlato(herramienta.nombre+" no va en este plato. Mira el modelo");darPista()}
     return;
   }
   $("platoVacio").style.display="none";
@@ -1368,8 +1400,8 @@ $("platoSorpresa").addEventListener("click",function(){
 });
 $("platoListo").addEventListener("click",function(){
   var n=$("plato").querySelectorAll(".sello,.mancha").length;
-  if(n===0){mensajePlato("Primero pon algo rico 😋");return}
-  celebrar("¡Qué rico! 😋","Tu plato ha quedado precioso.","Seguir decorando 🎨",function(){});
+  if(n===0){mensajePlato("Primero pon algo rico");return}
+  celebrar("¡Qué rico!","Tu plato ha quedado precioso.","Seguir decorando",function(){});
 });
 
 /* ---------- Juego especial Navidad: El árbol del jardín ----------
@@ -1504,8 +1536,8 @@ function encenderAdorno(i,ms){
 function mostrarSecuencia(){
   limpiarTemporizadoresNav();
   nav.turno=false;nav.paso=0;
-  $("navConsigna").textContent="Mira las lucecitas del árbol 🎄";
-  mensajeNav("Fíjate bien en el orden 👀");
+  $("navConsigna").textContent="Mira las lucecitas del árbol";
+  mensajeNav("Fíjate bien en el orden");
   var cfg=navCfg();
   nav.secuencia.forEach(function(indice,k){
     nav.temporizadores.push(setTimeout(function(){
@@ -1514,8 +1546,8 @@ function mostrarSecuencia(){
   });
   nav.temporizadores.push(setTimeout(function(){
     nav.turno=true;
-    $("navConsigna").textContent="¡Tu turno! Repite las lucecitas ✨";
-    mensajeNav("Toca los adornos en el mismo orden 👇");
+    $("navConsigna").textContent="¡Tu turno! Repite las lucecitas";
+    mensajeNav("Toca los adornos en el mismo orden");
   },650+nav.secuencia.length*cfg.velocidad+250));
 }
 function nuevaRondaNav(){
@@ -1538,7 +1570,7 @@ function iniciarNavidad(nivel){
 function tocarAdorno(i,el){
   if(!nav.turno){
     encenderAdorno(i,420);
-    mensajeNav("Espera a que terminen las lucecitas 🎄");
+    mensajeNav("Espera a que terminen las lucecitas");
     return;
   }
   if(i===nav.secuencia[nav.paso]){
@@ -1551,29 +1583,29 @@ function tocarAdorno(i,el){
       if(nav.ronda>=nav.rondas){
         var siguiente=nav.nivel+1;
         nav.temporizadores.push(setTimeout(function(){
-          celebrar(nav.nivel>=8?"¡Estrella del jardín! ⭐":"¡Árbol encendido! 🎄",
+          celebrar(nav.nivel>=8?"¡Estrella del jardín!":"¡Árbol encendido!",
             nav.nivel===8?"¡Has terminado los 8 niveles! Siguen los niveles extra.":
               "Has repetido todas las lucecitas. ¡Qué bonito brilla!",
             (siguiente>8?"Nivel extra "+(siguiente-8):"Nivel "+siguiente)+" ▶",
             function(){iniciarNavidad(siguiente)},
-            ["🎄","⭐","❄️","✨","🔔"]);
+            null);
         },700));
       }else{
         mensajeNav(FRASES[Math.floor(Math.random()*FRASES.length)]+" Otra ronda…");
         nav.temporizadores.push(setTimeout(nuevaRondaNav,1300));
       }
     }else{
-      mensajeNav("¡Bien! Sigue… ✨");
+      mensajeNav("¡Bien! Sigue…");
     }
   }else{
     nav.fallos++;
     el.classList.remove("mal");void el.offsetWidth;el.classList.add("mal");
     
     if(nav.fallos>=2){
-      mensajeNav("Casi… mira otra vez el orden 👀");
+      mensajeNav("Casi… mira otra vez el orden");
       nav.temporizadores.push(setTimeout(mostrarSecuencia,900));
     }else{
-      mensajeNav("Esa no era… ¡prueba otra vez! 💪");
+      mensajeNav("Esa no era… ¡prueba otra vez!");
     }
   }
 }
